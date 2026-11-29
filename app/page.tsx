@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import HomeClient from '../components/HomeClient';
+import { WHY_I_LIKE_YOU, WHY_I_LIKE_YOU_CLOSING } from '../constants';
 import { client, fileUrlFor, imageUrl, imageSrcSet, urlFor } from '../lib/sanity';
 
 export const revalidate = 60;
@@ -90,10 +91,15 @@ async function getContent() {
         backgroundImageSrcSet: imageSrcSet(m.backgroundImage, [640, 1080, 1600], 68),
         images: m.images?.map((img: any) => imageUrl(img, 1200, 72)) || [],
       })),
-      whyILikeYou: data.whyILikeYou?.map((r: any) => ({
-        ...r,
-        description: r.text || r.description,
-      })),
+      // Use the CMS list once it's substantially filled; otherwise the
+      // hand-written list in constants.ts is the source of truth.
+      whyILikeYou: (data.whyILikeYou?.length || 0) >= 10
+        ? data.whyILikeYou.map((r: any) => ({
+            ...r,
+            description: r.text || r.description,
+          }))
+        : WHY_I_LIKE_YOU,
+      whyClosing: WHY_I_LIKE_YOU_CLOSING,
       futureMemories: data.futureMemories?.map((fm: any) => ({
         ...fm,
         image: imageUrl(fm.image, 1600, 72),

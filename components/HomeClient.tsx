@@ -58,7 +58,7 @@ export default function HomeClient({ cmsData, audioConfig }: HomeClientProps) {
                   <Milestones content={cmsData?.milestones} />
                 </div>
 
-                <WhyILikeYou content={cmsData?.whyILikeYou} />
+                <WhyILikeYou content={cmsData?.whyILikeYou} closing={cmsData?.whyClosing} />
 
                 {/* Dark Sections Group */}
                 <div className="bg-brand-dark text-white relative z-20">

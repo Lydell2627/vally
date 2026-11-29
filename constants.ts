@@ -58,27 +58,34 @@ export const MILESTONES: Milestone[] = [
 ];
 
 export const WHY_I_LIKE_YOU = [
-  {
-    id: 1,
-    title: "The Way You Listen",
-    description: "You don't just wait for your turn to speak. You actually hear me. In a world full of noise, your attention feels like a quiet sanctuary."
-  },
-  {
-    id: 2,
-    title: "Your Unapologetic Joy",
-    description: "When you get excited about something, you don't hold back. Seeing your eyes light up is honestly the highlight of my week."
-  },
-  {
-    id: 3,
-    title: "How You Handle Chaos",
-    description: "Life gets messy, but you have this way of staying grounded. You're the calm in the storm, and I admire that so much."
-  },
-  {
-    id: 4,
-    title: "Your Weird Side",
-    description: "Yeah, I said it. You're a little weird, just like me. And that's exactly why I feel so comfortable around you."
-  }
+  { id: 1, description: "You control my mood 😭 — and somehow it's always for the better." },
+  { id: 2, description: "You make me really happy." },
+  { id: 3, description: "I love the way you care for your parents." },
+  { id: 4, description: "The way you respect them and work so hard for them." },
+  { id: 5, description: "You acknowledge your parents' sacrifice and pay them back with your effort." },
+  { id: 6, description: "You're effortlessly beautiful, love 🥰" },
+  { id: 7, description: "You've got such a beautiful personality." },
+  { id: 8, description: "You make me work hard in life — and even when I've got my problems, talking to you makes them all go away." },
+  { id: 9, description: "I love the way you send me photos 😭 you just can't wait for me to see them." },
+  { id: 10, description: "Babe, I love the way you introduced me to your friends and included me in your personal life." },
+  { id: 11, description: "😭 No one had ever given me a nickname until you. Thank you so much, love." },
+  { id: 12, description: "You're the kind of person who'd see a beggar on the street asking for food and hand over what's in your hand — even if you're hungry yourself — without a second thought." },
+  { id: 13, description: "I feel like in the future we might be the perfect match 😭 You're the one with more Anger (Inside Out) and I'm the cool-headed one 😭😭 match made in heaven." },
+  { id: 14, description: "Bae, I really love the way you dress — your makeup, your accessories, all just on point. Nothing ever repeats, and it's all so subtle." },
+  { id: 15, description: "I love that we can be serious when we need to be, and then laugh like dickheads when we're doing bakchodi." },
+  { id: 16, description: "I feel like you might be the only one who can match my energy anywhere." },
+  { id: 17, description: "I'm really happy that you're not judging me without getting to know me properly." },
+  { id: 18, description: "I love the fact that you're so responsible." },
+  { id: 19, description: "And the fact that you know who to keep close and who not to." },
+  { id: 20, description: "Honestly, your kindness really inspires me." },
+  { id: 21, description: "You always have the best ideas." },
+  { id: 22, description: "You accept me as I am." },
+  { id: 23, description: "You make even the ordinary moments special." },
+  { id: 24, description: "Love, I love the way you acknowledge all my efforts. I've been hurt and I just never show it — I put so much thought behind everything I do... like, what if I lose you? I really have that fear." },
+  { id: 25, description: "Thank you so much for acknowledging me for who I am and truly accepting me." }
 ];
+
+export const WHY_I_LIKE_YOU_CLOSING = "Love, I'm sorry if I keep ranting on. I just don't want to repeat myself or keep saying the same things — I want my reasons to be genuine, not something copied from AI. It's only the beginning. The more I get to know you and spend time with you, the more reasons you give me to love you. I've got so much more to discover about you. Love you lots, my cutie ❤️";
 
 export const FUTURE_MEMORIES = [
   {
