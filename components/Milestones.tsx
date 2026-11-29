@@ -106,7 +106,21 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             >
               <div className="relative overflow-hidden rounded-sm shadow-2xl md:rotate-2 md:group-hover:rotate-0 transition-transform duration-500 w-full h-[45vh] md:h-auto md:max-h-[80vh]">
                 <div className="absolute inset-0 bg-brand-red/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none" />
-                <motion.img style={{ filter: activeFilter }} src={milestone.image} srcSet={milestone.imageSrcSet} sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" alt={milestone.title} className="w-full h-full object-cover" />
+                {milestone.videoUrl ? (
+                  <motion.video
+                    src={milestone.videoUrl}
+                    poster={milestone.image || undefined}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                    style={{ filter: activeFilter }}
+                  />
+                ) : (
+                  <motion.img style={{ filter: activeFilter }} src={milestone.image} srcSet={milestone.imageSrcSet} sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" alt={milestone.title} className="w-full h-full object-cover" />
+                )}
               </div>
             </motion.div>
 
@@ -160,16 +174,30 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
               className="w-full md:w-1/2 h-[45vh] md:h-[80vh] relative order-1 md:order-2 cursor-pointer group overflow-hidden shadow-2xl border-4 border-white"
               onClick={onClick}
             >
-              <motion.img
-                style={{ filter: activeFilter }}
-                src={milestone.image}
-                srcSet={milestone.imageSrcSet}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                loading="lazy"
-                decoding="async"
-                alt={milestone.title}
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-              />
+              {milestone.videoUrl ? (
+                <motion.video
+                  src={milestone.videoUrl}
+                  poster={milestone.image || undefined}
+                  muted
+                  loop
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                  style={{ filter: activeFilter }}
+                />
+              ) : (
+                <motion.img
+                  style={{ filter: activeFilter }}
+                  src={milestone.image}
+                  srcSet={milestone.imageSrcSet}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                  alt={milestone.title}
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                />
+              )}
             </div>
           </div>
         </div>
@@ -192,15 +220,28 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             />
             {/* Framed portrait photo */}
             <div className="relative z-10 w-full h-full border-4 md:border-[6px] border-white/80 shadow-2xl overflow-hidden">
-              <img
-                src={milestone.image}
-                srcSet={milestone.imageSrcSet}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                loading="lazy"
-                decoding="async"
-                alt={milestone.title}
-                className="w-full h-full object-cover"
-              />
+              {milestone.videoUrl ? (
+                <video
+                  src={milestone.videoUrl}
+                  poster={milestone.image || undefined}
+                  muted
+                  loop
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <img
+                  src={milestone.image}
+                  srcSet={milestone.imageSrcSet}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                  alt={milestone.title}
+                  className="w-full h-full object-cover"
+                />
+              )}
             </div>
             {/* Mobile: bottom gradient for text readability */}
             <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-brand-dark to-transparent md:hidden z-20" />
@@ -245,7 +286,7 @@ const Milestones: React.FC<MilestonesProps> = ({ content }) => {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { amount: 0.1 });
 
-  const milestonesData = content || MILESTONES;
+  const milestonesData = content && content.length > 0 ? content : MILESTONES;
 
   // Compute layout types: special → Layout 2, non-special → cycle 0, 1
   const layoutTypes = useMemo(() => {

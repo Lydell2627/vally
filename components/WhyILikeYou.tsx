@@ -40,7 +40,7 @@ const WhyILikeYou: React.FC<WhyILikeYouProps> = ({ content, closing }) => {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { amount: 0.3 });
 
-  const reasonsData = content || WHY_I_LIKE_YOU;
+  const reasonsData = content && content.length > 0 ? content : WHY_I_LIKE_YOU;
   const closingText = closing || WHY_I_LIKE_YOU_CLOSING;
 
   return (

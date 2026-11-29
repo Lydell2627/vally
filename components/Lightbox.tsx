@@ -16,12 +16,22 @@ const Lightbox: React.FC<LightboxProps> = ({ selectedIndex, milestones, onClose,
   // Gallery State (for multiple images per milestone)
   const [galleryIndex, setGalleryIndex] = useState(0);
 
-  // Build full image list for current milestone
-  const allImages = currentMilestone
-    ? [currentMilestone.image, ...(currentMilestone.images || [])].filter(Boolean)
+  // Build the media list for the current milestone (video first, then photos)
+  type MediaItem = { type: 'video'; src: string; poster?: string } | { type: 'image'; src: string };
+
+  const media: MediaItem[] = currentMilestone
+    ? currentMilestone.videoUrl
+      ? [
+          { type: 'video', src: currentMilestone.videoUrl, poster: currentMilestone.image },
+          ...(currentMilestone.images || []).filter(Boolean).map((src) => ({ type: 'image' as const, src })),
+        ]
+      : [currentMilestone.image, ...(currentMilestone.images || [])]
+          .filter(Boolean)
+          .map((src) => ({ type: 'image' as const, src }))
     : [];
-  const currentImage = allImages[galleryIndex] || currentMilestone?.image || '';
-  const hasGallery = allImages.length > 1;
+
+  const currentMedia = media[galleryIndex] || media[0];
+  const hasGallery = media.length > 1;
 
   // Reset gallery index when changing slides
   useEffect(() => {
@@ -44,13 +54,13 @@ const Lightbox: React.FC<LightboxProps> = ({ selectedIndex, milestones, onClose,
   const handlePrevPhoto = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (!hasGallery) return;
-    setGalleryIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
+    setGalleryIndex((prev) => (prev - 1 + media.length) % media.length);
   };
 
   const handleNextPhoto = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (!hasGallery) return;
-    setGalleryIndex((prev) => (prev + 1) % allImages.length);
+    setGalleryIndex((prev) => (prev + 1) % media.length);
   };
 
   // --- Memory Navigation (between milestones) ---
@@ -85,7 +95,7 @@ const Lightbox: React.FC<LightboxProps> = ({ selectedIndex, milestones, onClose,
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, selectedIndex, galleryIndex, hasGallery, allImages.length]);
+  }, [isOpen, selectedIndex, galleryIndex, hasGallery, media.length]);
 
   // Swipe navigation
   const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
@@ -154,30 +164,48 @@ const Lightbox: React.FC<LightboxProps> = ({ selectedIndex, milestones, onClose,
             {/* Image Area — stable draggable container, image animates inside */}
             <motion.div
               className="pointer-events-auto relative w-full flex-1 flex items-center justify-center min-h-0 cursor-default"
-              drag="x"
+              drag={currentMedia?.type === 'video' ? false : 'x'}
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.7}
               onDragEnd={handleDragEnd}
             >
               <AnimatePresence mode="wait">
-                <motion.img
-                  key={`${currentMilestone.id}-${galleryIndex}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  src={currentImage}
-                  alt={currentMilestone.title}
-                  draggable={false}
-                  className="max-w-full max-h-full object-contain shadow-2xl rounded-sm select-none"
-                />
+                {currentMedia?.type === 'video' ? (
+                  <motion.video
+                    key={`${currentMilestone.id}-${galleryIndex}-video`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    src={currentMedia.src}
+                    poster={currentMedia.poster || undefined}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    className="max-w-full max-h-full object-contain shadow-2xl rounded-sm"
+                  />
+                ) : (
+                  <motion.img
+                    key={`${currentMilestone.id}-${galleryIndex}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    src={currentMedia?.src || ''}
+                    alt={currentMilestone.title}
+                    draggable={false}
+                    className="max-w-full max-h-full object-contain shadow-2xl rounded-sm select-none"
+                  />
+                )}
               </AnimatePresence>
             </motion.div>
 
             {/* Gallery Dots (photo indicators) */}
             {hasGallery && (
               <div className="pointer-events-auto flex items-center gap-2 mt-3">
-                {allImages.map((_, i) => (
+                {media.map((_, i) => (
                   <button
                     key={i}
                     onClick={(e) => { e.stopPropagation(); setGalleryIndex(i); }}

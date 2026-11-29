@@ -24,6 +24,7 @@ export interface Milestone {
   description: string;
   image: string;
   imageSrcSet?: string;
+  videoUrl?: string;
   backgroundImage?: string;
   backgroundImageSrcSet?: string;
   images?: string[];

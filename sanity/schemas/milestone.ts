@@ -48,6 +48,19 @@ export const milestone = defineType({
             options: { hotspot: true },
         }),
         defineField({
+            name: 'video',
+            title: '🎥 Video (Upload)',
+            type: 'file',
+            description: 'Optional MP4/WebM for this memory. Plays muted on loop in the card, with controls in the lightbox. Keep it under ~15 MB.',
+            options: { accept: 'video/*' },
+        }),
+        defineField({
+            name: 'videoUrl',
+            title: '🎥 Video URL (External)',
+            type: 'url',
+            description: 'Optional direct link to an MP4/WebM. Used instead of the upload when set.',
+        }),
+        defineField({
             name: 'backgroundImage',
             title: 'Background Image (Optional)',
             type: 'image',

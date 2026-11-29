@@ -87,6 +87,7 @@ async function getContent() {
         ...m,
         image: imageUrl(m.image, 1200, 72),
         imageSrcSet: imageSrcSet(m.image),
+        videoUrl: m.video ? fileUrlFor(m.video) : m.videoUrl || '',
         backgroundImage: imageUrl(m.backgroundImage, 1600, 68),
         backgroundImageSrcSet: imageSrcSet(m.backgroundImage, [640, 1080, 1600], 68),
         images: m.images?.map((img: any) => imageUrl(img, 1200, 72)) || [],
