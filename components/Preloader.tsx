@@ -53,7 +53,7 @@ const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
     >
       {/* Top Details */}
       <div className="w-full flex justify-between items-start font-display tracking-widest uppercase text-sm opacity-50">
-        <span>Proposal_V2.0</span>
+        <span>Proposal_V1.0</span>
         <span>{new Date().getFullYear()}</span>
       </div>
 
