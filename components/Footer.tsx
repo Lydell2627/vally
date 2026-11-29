@@ -10,14 +10,14 @@ const Footer: React.FC = () => {
   // Check proposal status from the API
   useEffect(() => {
     let localDate: string | null = null;
+    let saidYes = false;
     try {
       localDate = localStorage.getItem('vally_yes_at');
+      saidYes = localStorage.getItem('vally_said_yes') === '1' || !!localDate;
     } catch { }
 
-    if (localDate) {
-      setHasSaidYes(true);
-      setYesAt(localDate);
-    }
+    if (saidYes) setHasSaidYes(true);
+    if (localDate) setYesAt(localDate);
 
     fetch('/api/metrics')
       .then(res => res.json())

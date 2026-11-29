@@ -49,6 +49,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
         setHasSaidYes(true);
       } else {
         setStartDate(today);
+        if (localStorage.getItem('vally_said_yes') === '1') setHasSaidYes(true);
       }
     } catch {
       setStartDate(today);
@@ -79,6 +80,13 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
     playSfx(UI_SFX.SUCCESS, 0.6); // Louder chime
     setHasSaidYes(true);
 
+    try {
+      localStorage.setItem('vally_said_yes', '1');
+    } catch { }
+
+    // Let the footer update immediately, before the date is pinned
+    window.dispatchEvent(new Event('vally-yes'));
+
     // Track yes-click in metrics (triggers email notification)
     fetch('/api/metrics', {
       method: 'POST',
@@ -106,6 +114,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
 
     try {
       localStorage.setItem('vally_yes_at', iso);
+      localStorage.setItem('vally_said_yes', '1');
       window.dispatchEvent(new Event('vally-yes'));
     } catch { }
 

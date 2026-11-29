@@ -66,79 +66,81 @@ export async function POST(request: Request) {
         const { type, data } = body;
         const client = getWriteClient();
 
-        if (!client) {
-            console.warn('No SANITY_API_TOKEN found. Simulating metrics save.');
-            return NextResponse.json({ success: true, simulated: true });
-        }
-
-        // Ensure the singleton document exists
-        await client.createIfNotExists({
-            _id: METRICS_DOC_ID,
-            _type: 'metrics',
-            noCount: 0,
-            hasSigned: false,
-            hasSaidYes: false,
-        });
+        // Database writes are best-effort: notifications must still go out
+        // even if the token can't write (e.g. read-only token).
+        const persist = async (mutate: () => Promise<unknown>) => {
+            if (!client) return false;
+            try {
+                await client.createIfNotExists({
+                    _id: METRICS_DOC_ID,
+                    _type: 'metrics',
+                    noCount: 0,
+                    hasSigned: false,
+                    hasSaidYes: false,
+                });
+                await mutate();
+                return true;
+            } catch (error) {
+                console.warn('Metrics write failed (continuing to notification):', error);
+                return false;
+            }
+        };
 
         switch (type) {
             case 'no-click': {
-                // Increment the no-count
-                await client
-                    .patch(METRICS_DOC_ID)
-                    .inc({ noCount: 1 })
-                    .set({ lastNoClickAt: new Date().toISOString() })
-                    .commit();
-
-                return NextResponse.json({ success: true, event: 'no-click' });
+                const persisted = await persist(() =>
+                    client!
+                        .patch(METRICS_DOC_ID)
+                        .inc({ noCount: 1 })
+                        .set({ lastNoClickAt: new Date().toISOString() })
+                        .commit()
+                );
+                return NextResponse.json({ success: true, persisted, event: 'no-click' });
             }
 
             case 'yes-click': {
                 const noCountAtYes = data?.noCount || 0;
 
-                await client
-                    .patch(METRICS_DOC_ID)
-                    .set({
-                        hasSaidYes: true,
-                        yesClickedAt: new Date().toISOString(),
-                        totalNoBeforeYes: noCountAtYes,
-                    })
-                    .commit();
+                const persisted = await persist(() =>
+                    client!
+                        .patch(METRICS_DOC_ID)
+                        .set({
+                            hasSaidYes: true,
+                            yesClickedAt: new Date().toISOString(),
+                            totalNoBeforeYes: noCountAtYes,
+                        })
+                        .commit()
+                );
 
-                // Send email notification
+                // Always notify, even if the DB write was rejected
                 await sendYesNotification(noCountAtYes);
 
-                return NextResponse.json({ success: true, event: 'yes-click' });
+                return NextResponse.json({ success: true, persisted, event: 'yes-click' });
             }
 
             case 'signature': {
                 const signatureName = data?.name || 'Unknown';
 
-                await client
-                    .patch(METRICS_DOC_ID)
-                    .set({
-                        hasSigned: true,
-                        signatureName: signatureName,
-                        signedAt: new Date().toISOString(),
-                    })
-                    .commit();
+                const persisted = await persist(() =>
+                    client!
+                        .patch(METRICS_DOC_ID)
+                        .set({
+                            hasSigned: true,
+                            signatureName: signatureName,
+                            signedAt: new Date().toISOString(),
+                        })
+                        .commit()
+                );
 
-                // Send signature notification too
                 await sendSignatureNotification(signatureName);
 
-                return NextResponse.json({ success: true, event: 'signature' });
+                return NextResponse.json({ success: true, persisted, event: 'signature' });
             }
 
             default:
                 return NextResponse.json({ error: 'Unknown event type' }, { status: 400 });
         }
     } catch (error) {
-        if (isSanityPermissionError(error)) {
-            console.error('Metrics write rejected: SANITY_API_TOKEN is read-only. Regenerate it with Editor permissions.');
-            return NextResponse.json(
-                { error: 'SANITY_API_TOKEN is read-only. Regenerate it with Editor (write) permissions in Sanity.' },
-                { status: 403 }
-            );
-        }
         console.error('Metrics save error:', error);
         return NextResponse.json({ error: 'Failed to save metrics' }, { status: 500 });
     }

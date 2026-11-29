@@ -89,6 +89,7 @@ const TermsAndConditions: React.FC<TermsProps> = ({ content }) => {
   const [signature, setSignature] = useState("");
   const [isSigned, setIsSigned] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [signError, setSignError] = useState("");
   const { playSfx } = useAudio();
 
   const isInView = useInView(containerRef, { amount: 0.2 });
@@ -106,11 +107,12 @@ const TermsAndConditions: React.FC<TermsProps> = ({ content }) => {
   const handleSign = async () => {
     if (!signature.trim()) return;
     setIsSubmitting(true);
+    setSignError("");
     playSfx(UI_SFX.CLICK);
 
     try {
       // Save signature to API
-      await fetch('/api/save', {
+      const res = await fetch('/api/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -118,6 +120,8 @@ const TermsAndConditions: React.FC<TermsProps> = ({ content }) => {
           data: { name: signature }
         })
       });
+
+      if (!res.ok) throw new Error('Signature could not be sent');
 
       // Track signature in metrics (triggers email notification)
       fetch('/api/metrics', {
@@ -133,6 +137,7 @@ const TermsAndConditions: React.FC<TermsProps> = ({ content }) => {
       playSfx(UI_SFX.SIGNATURE);
     } catch (err) {
       console.error("Failed to sign:", err);
+      setSignError("Couldn't send your signature. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -240,6 +245,10 @@ const TermsAndConditions: React.FC<TermsProps> = ({ content }) => {
                 )}
               </AnimatePresence>
             </div>
+
+            {signError && (
+              <p className="text-brand-red text-[10px] uppercase tracking-widest mt-1">{signError}</p>
+            )}
           </div>
         </motion.div>
       </div>

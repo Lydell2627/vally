@@ -30,6 +30,7 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
   const [dreamSpot, setDreamSpot] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [isMobile, setIsMobile] = useState(false);
 
   // Phones get a stacked card layout instead of the pinned horizontal panels
@@ -124,12 +125,14 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
     e.preventDefault();
     if (!dreamSpot.trim()) return;
     setIsSubmitting(true);
+    setSubmitError("");
     try {
-      await fetch('/api/save', {
+      const res = await fetch('/api/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'place', data: { response: dreamSpot } })
       });
+      if (!res.ok) throw new Error('Suggestion could not be sent');
       setHasSubmitted(true);
       setTimeout(() => {
         setIsModalOpen(false);
@@ -138,6 +141,7 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
       }, 2000);
     } catch (err) {
       console.error(err);
+      setSubmitError('Could not send that. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -317,7 +321,7 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
                 <input
                   type="text"
                   value={dreamSpot}
-                  onChange={(e) => setDreamSpot(e.target.value)}
+                  onChange={(e) => { setDreamSpot(e.target.value); if (submitError) setSubmitError(""); }}
                   placeholder="e.g. Iceland"
                   className="w-full border-b border-brand-dark/20 py-2 font-display text-xl outline-none focus:border-brand-red transition-colors bg-transparent placeholder:text-gray-300"
                   autoFocus
@@ -328,6 +332,9 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
                 >
                   {isSubmitting ? "Sending..." : "Send Suggestion"}
                 </button>
+                {submitError && (
+                  <p className="text-brand-red text-sm font-sans text-center">{submitError}</p>
+                )}
               </form>
             ) : (
               <div className="text-center py-8">
