@@ -5,7 +5,7 @@ import { useClient } from 'sanity';
 
 const METRICS_ID = 'metrics-singleton';
 
-type Action = 'no-count' | 'proposal' | 'submissions' | 'local';
+type Action = 'no-count' | 'proposal' | 'submissions' | 'local' | 'create';
 
 const cardStyle: React.CSSProperties = {
   border: '1px solid rgba(127,127,127,0.25)',
@@ -60,8 +60,7 @@ export function ResetTool() {
   const metricsExists = () =>
     client.fetch<boolean>(`defined(*[_id == $id][0])`, { id: METRICS_ID });
 
-  const resetNoCount = () =>
-    run('no-count', async () => {
+  const resetNoCount = () =>    run('no-count', async () => {
       if (await metricsExists()) {
         await client.patch(METRICS_ID).set({ noCount: 0, lastNoClickAt: null }).commit();
       }
@@ -110,6 +109,19 @@ export function ResetTool() {
       return 'Cleared the local YES + pinned date on this browser.';
     });
 
+  const createMetrics = () =>
+    run('create', async () => {
+      if (await metricsExists()) return 'The metrics document already exists.';
+      await client.createIfNotExists({
+        _id: METRICS_ID,
+        _type: 'metrics',
+        noCount: 0,
+        hasSigned: false,
+        hasSaidYes: false,
+      });
+      return 'Metrics document created. It now appears under “Proposal Metrics”.';
+    });
+
   return (
     <div style={{ maxWidth: 720, margin: '0 auto', padding: 24 }}>
       <h1 style={{ fontSize: 24, margin: '0 0 8px' }}>Reset</h1>
@@ -137,6 +149,9 @@ export function ResetTool() {
           </button>
           <button style={buttonStyle} disabled={busy !== null} onClick={clearLocal}>
             {busy === 'local' ? 'Clearing…' : 'Clear this browser’s YES/date'}
+          </button>
+          <button style={buttonStyle} disabled={busy !== null} onClick={createMetrics}>
+            {busy === 'create' ? 'Creating…' : 'Create metrics document'}
           </button>
         </div>
       </div>

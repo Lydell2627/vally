@@ -12,7 +12,36 @@ export default defineConfig({
   projectId,
   dataset,
   basePath: '/studio',
-  plugins: [structureTool()],
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list()
+          .title('Content')
+          .items([
+            S.listItem()
+              .title('📊 Proposal Metrics')
+              .id('metrics')
+              .child(
+                S.document()
+                  .schemaType('metrics')
+                  .documentId('metrics-singleton')
+                  .title('Proposal Metrics')
+              ),
+            S.listItem()
+              .title('📬 User Submissions')
+              .id('submissions')
+              .child(
+                S.documentTypeList('submission')
+                  .title('User Submissions')
+                  .defaultOrdering([{ field: 'submittedAt', direction: 'desc' }])
+              ),
+            S.divider(),
+            ...S.documentTypeListItems().filter(
+              (item) => !['metrics', 'submission'].includes(item.getId() || '')
+            ),
+          ]),
+    }),
+  ],
   tools: [
     {
       name: 'reset',

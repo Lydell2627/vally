@@ -28,6 +28,30 @@ export const submission = defineType({
             readOnly: true,
         }),
         defineField({
+            name: 'name',
+            title: 'Signed Name',
+            type: 'string',
+            readOnly: true,
+        }),
+        defineField({
+            name: 'answer',
+            title: 'Answer',
+            type: 'string',
+            readOnly: true,
+        }),
+        defineField({
+            name: 'startDate',
+            title: 'Official Start Date',
+            type: 'datetime',
+            readOnly: true,
+        }),
+        defineField({
+            name: 'noCount',
+            title: '"No" Clicks Before Yes',
+            type: 'number',
+            readOnly: true,
+        }),
+        defineField({
             name: 'submittedAt',
             title: 'Submitted At',
             type: 'datetime',
@@ -35,21 +59,41 @@ export const submission = defineType({
             readOnly: true,
         }),
     ],
+    orderings: [
+        {
+            title: 'Newest first',
+            name: 'newest',
+            by: [{ field: 'submittedAt', direction: 'desc' }],
+        },
+    ],
     preview: {
         select: {
-            title: 'category',
-            subtitle: 'submittedAt',
+            category: 'category',
+            submittedAt: 'submittedAt',
             response: 'response',
+            name: 'name',
+            answer: 'answer',
         },
-        prepare({ title, subtitle, response }) {
+        prepare({ category, submittedAt, response, name, answer }) {
             const categoryLabels: Record<string, string> = {
                 place: '🗺️ Place Suggestion',
                 signature: '✍️ Signature',
                 proposal: '💍 Proposal Response',
             };
+            const detail = name || answer || response || 'Nothing attached';
+            const when = submittedAt
+                ? new Date(submittedAt).toLocaleString('en-IN', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                      hour: 'numeric',
+                      minute: '2-digit',
+                  })
+                : 'No date';
+
             return {
-                title: categoryLabels[title] || title || 'Unknown Submission',
-                subtitle: `${response ? response.substring(0, 40) : ''} — ${subtitle ? new Date(subtitle).toLocaleDateString() : 'No date'}`,
+                title: categoryLabels[category] || category || 'Unknown Submission',
+                subtitle: `“${detail}” — ${when}`,
             };
         },
     },

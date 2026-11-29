@@ -66,10 +66,20 @@ export async function POST(request: Request) {
           useCdn: false,
         });
 
+        const normalized = {
+          ...(data || {}),
+          response:
+            type === 'signature'
+              ? data?.name ?? data?.response
+              : type === 'proposal'
+                ? data?.answer ?? data?.response
+                : data?.response,
+        };
+
         await client.create({
           _type: 'submission',
           category: type,
-          ...(data || {}),
+          ...normalized,
           submittedAt: new Date().toISOString(),
         });
 
