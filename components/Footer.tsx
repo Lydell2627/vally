@@ -9,31 +9,26 @@ const Footer: React.FC = () => {
 
   // Check proposal status from the API
   useEffect(() => {
-    const readLocal = () => {
-      try {
-        const local = localStorage.getItem('vally_yes_at');
-        if (local) {
-          setHasSaidYes(true);
-          setYesAt(local);
-        }
-        return local;
-      } catch {
-        return null;
-      }
-    };
+    let localDate: string | null = null;
+    try {
+      localDate = localStorage.getItem('vally_yes_at');
+    } catch { }
+
+    if (localDate) {
+      setHasSaidYes(true);
+      setYesAt(localDate);
+    }
 
     fetch('/api/metrics')
       .then(res => res.json())
       .then(data => {
         if (data.hasSaidYes) {
           setHasSaidYes(true);
-          if (data.yesClickedAt) setYesAt(data.yesClickedAt);
-          else readLocal();
-        } else {
-          readLocal();
+          // Her own pinned date takes priority over the click timestamp
+          if (!localDate && data.yesClickedAt) setYesAt(data.yesClickedAt);
         }
       })
-      .catch(() => { readLocal(); });
+      .catch(() => { });
   }, []);
 
   useEffect(() => {

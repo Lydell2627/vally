@@ -24,6 +24,8 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
   const [hasSaidYes, setHasSaidYes] = useState(false);
   const [noCount, setNoCount] = useState(0);
   const [stickers, setStickers] = useState<Sticker[]>([]);
+  const [startDate, setStartDate] = useState('');
+  const [datePinned, setDatePinned] = useState(false);
 
   // Load persisted noCount from server on mount
   useEffect(() => {
@@ -34,6 +36,23 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
         if (data.hasSaidYes) setHasSaidYes(true);
       })
       .catch(() => { });
+  }, []);
+
+  // Default the start date to today, or restore a previously pinned day
+  useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    try {
+      const saved = localStorage.getItem('vally_yes_at');
+      if (saved) {
+        setStartDate(saved.slice(0, 10));
+        setDatePinned(true);
+        setHasSaidYes(true);
+      } else {
+        setStartDate(today);
+      }
+    } catch {
+      setStartDate(today);
+    }
   }, []);
 
   // Audio
@@ -60,11 +79,6 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
     playSfx(UI_SFX.SUCCESS, 0.6); // Louder chime
     setHasSaidYes(true);
 
-    try {
-      localStorage.setItem('vally_yes_at', new Date().toISOString());
-      window.dispatchEvent(new Event('vally-yes'));
-    } catch { }
-
     // Track yes-click in metrics (triggers email notification)
     fetch('/api/metrics', {
       method: 'POST',
@@ -84,6 +98,28 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
         data: { answer: 'YES', noCount: noCount }
       })
     }).catch(e => console.error("Failed to save proposal response", e));
+  };
+
+  const pinDate = () => {
+    if (!startDate) return;
+    const iso = new Date(`${startDate}T12:00:00`).toISOString();
+
+    try {
+      localStorage.setItem('vally_yes_at', iso);
+      window.dispatchEvent(new Event('vally-yes'));
+    } catch { }
+
+    setDatePinned(true);
+    playSfx(UI_SFX.CLICK);
+
+    fetch('/api/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: 'proposal',
+        data: { answer: 'YES', startDate: iso, noCount: noCount }
+      })
+    }).catch(() => { });
   };
 
   const handleNo = () => {
@@ -251,6 +287,44 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
                   <p className="font-display text-brand-dark text-lg md:text-xl uppercase">ADMIT ONE: WORLD'S BEST GIRLFRIEND</p>
                 </div>
               </div>
+
+              {!datePinned ? (
+                <div className="mt-4 w-full max-w-sm rounded-xl border border-white/20 bg-white/10 backdrop-blur-md p-5 md:p-6">
+                  <p className="font-serif italic text-white/90 text-lg md:text-xl mb-4">
+                    When should we start counting?
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <input
+                      type="date"
+                      value={startDate}
+                      max={new Date().toISOString().slice(0, 10)}
+                      onChange={(e) => setStartDate(e.target.value)}
+                      className="flex-1 bg-black/20 border border-white/20 rounded-sm px-3 py-3 text-white font-display uppercase tracking-wider text-sm outline-none focus:border-white/60 [color-scheme:dark]"
+                    />
+                    <button
+                      onClick={pinDate}
+                      disabled={!startDate}
+                      className="bg-white text-brand-red px-6 py-3 font-display uppercase tracking-wider text-sm rounded-sm hover:bg-brand-gray transition-colors disabled:opacity-40"
+                    >
+                      Pin our day
+                    </button>
+                  </div>
+                  <p className="text-white/50 text-xs mt-3 font-sans">
+                    Pick the day you want our count to start from.
+                  </p>
+                </div>
+              ) : (
+                <p className="font-serif italic text-white/70 text-base md:text-lg mt-2">
+                  Counting from{' '}
+                  {startDate
+                    ? new Date(`${startDate}T12:00:00`).toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      })
+                    : 'today'}
+                </p>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
