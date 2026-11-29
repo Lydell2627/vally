@@ -58,23 +58,11 @@ interface MilestoneCardProps {
 
 const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutType, onClick, total }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isMobile = useIsMobile();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
   });
-
-  // Grayscale effect — lightweight CSS filter, runs on both mobile & desktop
-  const imageFilter = useTransform(
-    scrollYProgress,
-    [0, 0.3, 0.7, 1],
-    ["grayscale(100%)", "grayscale(0%)", "grayscale(0%)", "grayscale(100%)"]
-  );
-
-  // On mobile, skip the grayscale effect too for max performance
-  const mobileFilter = undefined;
-  const activeFilter = isMobile ? mobileFilter : imageFilter;
 
   return (
     <div
@@ -105,7 +93,6 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
               transition={{ duration: 0.6 }}
             >
               <div className="relative overflow-hidden rounded-sm shadow-2xl md:rotate-2 md:group-hover:rotate-0 transition-transform duration-500 w-full h-[45vh] md:h-auto md:max-h-[80vh]">
-                <div className="absolute inset-0 bg-brand-red/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none" />
                 {milestone.videoUrl ? (
                   <motion.video
                     src={milestone.videoUrl}
@@ -116,10 +103,10 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
                     playsInline
                     preload="metadata"
                     className="w-full h-full object-cover"
-                    style={{ filter: activeFilter }}
+                   
                   />
                 ) : (
-                  <motion.img style={{ filter: activeFilter }} src={milestone.image} srcSet={milestone.imageSrcSet} sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" alt={milestone.title} className="w-full h-full object-cover" />
+                  <motion.img src={milestone.image} srcSet={milestone.imageSrcSet} sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" alt={milestone.title} className="w-full h-full object-cover" />
                 )}
               </div>
             </motion.div>
@@ -136,7 +123,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
               <h2 className="font-display text-4xl md:text-8xl text-brand-dark uppercase leading-[0.9] mb-3 md:mb-6">
                 {milestone.title}
               </h2>
-              <p className="font-sans text-sm md:text-lg text-gray-700 leading-relaxed max-w-md mx-auto md:mx-0 break-words md:max-h-[32vh] md:overflow-y-auto md:pr-2">
+              <p className="font-serif text-xl md:text-2xl italic leading-relaxed text-brand-dark/85 max-w-md mx-auto md:mx-0 break-words md:max-h-[32vh] md:overflow-y-auto md:pr-2">
                 {milestone.description}
               </p>
             </motion.div>
@@ -150,7 +137,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
           {/* Background (desktop only) */}
           {milestone.backgroundImage && (
             <ParallaxLayer scrollYProgress={scrollYProgress} depth={-0.5} className="z-0 hidden md:block">
-              <motion.img style={{ filter: activeFilter }} src={milestone.backgroundImage} srcSet={milestone.backgroundImageSrcSet} sizes="100vw" loading="lazy" decoding="async" alt="" className="w-full h-full object-cover opacity-20 blur-sm" />
+              <motion.img src={milestone.backgroundImage} srcSet={milestone.backgroundImageSrcSet} sizes="100vw" loading="lazy" decoding="async" alt="" className="w-full h-full object-cover opacity-20 blur-sm" />
             </ParallaxLayer>
           )}
           {!milestone.backgroundImage && (
@@ -164,7 +151,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             <div className="md:w-1/2 text-center md:text-right flex flex-col justify-center order-2 md:order-1 w-full z-20">
               <span className="font-serif italic text-xl md:text-2xl text-brand-red mb-1 block">{milestone.category}</span>
               <h2 className="font-display text-4xl md:text-8xl text-brand-dark uppercase leading-[0.9] mb-3 md:mb-6">{milestone.title}</h2>
-              <p className="font-sans text-sm md:text-lg text-gray-600 leading-relaxed max-w-md ml-auto mr-auto md:mr-0 break-words md:max-h-[30vh] md:overflow-y-auto md:pr-2">
+              <p className="font-serif text-xl md:text-2xl italic leading-relaxed text-brand-dark/80 max-w-md ml-auto mr-auto md:mr-0 break-words md:border-r-2 md:border-brand-red/40 md:pr-5 md:max-h-[30vh] md:overflow-y-auto">
                 {milestone.description}
               </p>
             </div>
@@ -184,11 +171,11 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
                   playsInline
                   preload="metadata"
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                  style={{ filter: activeFilter }}
+                 
                 />
               ) : (
                 <motion.img
-                  style={{ filter: activeFilter }}
+                 
                   src={milestone.image}
                   srcSet={milestone.imageSrcSet}
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -261,7 +248,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
                 {milestone.category}
               </h2>
               <h3 className="font-display text-2xl md:text-4xl uppercase mb-2 md:mb-4 text-white/90">{milestone.title}</h3>
-              <p className="font-sans text-base md:text-lg text-gray-400 leading-relaxed mb-4 md:mb-8 break-words md:max-h-[28vh] md:overflow-y-auto md:pr-2">
+              <p className="font-serif text-xl md:text-2xl italic leading-relaxed text-white/85 mb-4 md:mb-8 pl-4 border-l-2 border-brand-red/60 break-words md:max-h-[28vh] md:overflow-y-auto md:pr-2">
                 {milestone.description}
               </p>
               <div className="text-sm uppercase tracking-widest text-brand-red cursor-pointer hover:text-white transition-colors" onClick={onClick}>
