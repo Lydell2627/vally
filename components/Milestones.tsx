@@ -149,7 +149,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
               transition={{ duration: 0.6 }}
             >
               <div className="relative overflow-hidden rounded-sm shadow-2xl md:rotate-2 md:group-hover:rotate-0 transition-transform duration-500 w-full h-[45vh] md:h-auto md:max-h-[80vh]">
-                {milestone.videoUrl ? (
+                {milestone.primaryMedia === 'video' && milestone.videoUrl ? (
                   <motion.video
                     src={milestone.videoUrl}
                     poster={milestone.image || undefined}
@@ -213,7 +213,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
               className="w-full md:w-1/2 h-[45vh] md:h-[80vh] relative order-1 md:order-2 cursor-pointer group overflow-hidden shadow-2xl border-4 border-white"
               onClick={onClick}
             >
-              {milestone.videoUrl ? (
+              {milestone.primaryMedia === 'video' && milestone.videoUrl ? (
                 <motion.video
                   src={milestone.videoUrl}
                   poster={milestone.image || undefined}
@@ -259,7 +259,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             />
             {/* Framed portrait photo */}
             <div className="relative z-10 w-full h-full border-4 md:border-[6px] border-white/80 shadow-2xl overflow-hidden">
-              {milestone.videoUrl ? (
+              {milestone.primaryMedia === 'video' && milestone.videoUrl ? (
                 <video
                   src={milestone.videoUrl}
                   poster={milestone.image || undefined}

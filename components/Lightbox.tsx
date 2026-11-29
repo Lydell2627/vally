@@ -16,18 +16,23 @@ const Lightbox: React.FC<LightboxProps> = ({ selectedIndex, milestones, onClose,
   // Gallery State (for multiple images per milestone)
   const [galleryIndex, setGalleryIndex] = useState(0);
 
-  // Build the media list for the current milestone (video first, then photos)
+  // Build the media list for the current milestone
   type MediaItem = { type: 'video'; src: string; poster?: string } | { type: 'image'; src: string };
 
+  const photos = currentMilestone
+    ? [currentMilestone.image, ...(currentMilestone.images || [])].filter(Boolean)
+    : [];
+
+  const videoItem: MediaItem | null = currentMilestone?.videoUrl
+    ? { type: 'video', src: currentMilestone.videoUrl, poster: currentMilestone.image }
+    : null;
+
+  const photoItems: MediaItem[] = photos.map((src) => ({ type: 'image' as const, src }));
+
   const media: MediaItem[] = currentMilestone
-    ? currentMilestone.videoUrl
-      ? [
-          { type: 'video', src: currentMilestone.videoUrl, poster: currentMilestone.image },
-          ...(currentMilestone.images || []).filter(Boolean).map((src) => ({ type: 'image' as const, src })),
-        ]
-      : [currentMilestone.image, ...(currentMilestone.images || [])]
-          .filter(Boolean)
-          .map((src) => ({ type: 'image' as const, src }))
+    ? currentMilestone.primaryMedia === 'video'
+      ? [...(videoItem ? [videoItem] : []), ...photoItems]
+      : [...photoItems, ...(videoItem ? [videoItem] : [])]
     : [];
 
   const currentMedia = media[galleryIndex] || media[0];

@@ -48,6 +48,21 @@ export const milestone = defineType({
             options: { hotspot: true },
         }),
         defineField({
+            name: 'primaryMedia',
+            title: 'Primary Media',
+            type: 'string',
+            description: 'What should lead this memory? Auto uses the image when one is uploaded, otherwise the video.',
+            options: {
+                list: [
+                    { title: 'Auto (image if uploaded, else video)', value: 'auto' },
+                    { title: 'Image first', value: 'image' },
+                    { title: 'Video first', value: 'video' },
+                ],
+                layout: 'radio',
+            },
+            initialValue: 'auto',
+        }),
+        defineField({
             name: 'video',
             title: '🎥 Video (Upload)',
             type: 'file',

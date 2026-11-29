@@ -83,15 +83,30 @@ async function getContent() {
           }
         : null,
       narrative: data.narrative,
-      milestones: data.milestones?.map((m: any) => ({
-        ...m,
-        image: imageUrl(m.image, 1200, 72),
-        imageSrcSet: imageSrcSet(m.image),
-        videoUrl: m.video ? fileUrlFor(m.video) : m.videoUrl || '',
-        backgroundImage: imageUrl(m.backgroundImage, 1600, 68),
-        backgroundImageSrcSet: imageSrcSet(m.backgroundImage, [640, 1080, 1600], 68),
-        images: m.images?.map((img: any) => imageUrl(img, 1200, 72)) || [],
-      })),
+      milestones: data.milestones?.map((m: any) => {
+        const resolvedVideo = m.video ? fileUrlFor(m.video) : m.videoUrl || '';
+        const hasImage = !!m.image;
+        const hasVideo = !!resolvedVideo;
+        const preference = m.primaryMedia;
+
+        const primaryMedia: 'image' | 'video' =
+          preference === 'video'
+            ? (hasVideo ? 'video' : 'image')
+            : preference === 'image'
+              ? (hasImage ? 'image' : 'video')
+              : (hasImage ? 'image' : 'video');
+
+        return {
+          ...m,
+          image: imageUrl(m.image, 1200, 72),
+          imageSrcSet: imageSrcSet(m.image),
+          videoUrl: resolvedVideo,
+          primaryMedia,
+          backgroundImage: imageUrl(m.backgroundImage, 1600, 68),
+          backgroundImageSrcSet: imageSrcSet(m.backgroundImage, [640, 1080, 1600], 68),
+          images: m.images?.map((img: any) => imageUrl(img, 1200, 72)) || [],
+        };
+      }),
       // Use the CMS list once it's substantially filled; otherwise the
       // hand-written list in constants.ts is the source of truth.
       whyILikeYou: (data.whyILikeYou?.length || 0) >= 10
