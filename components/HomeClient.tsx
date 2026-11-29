@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import Hero from './Hero';
 import Narrative from './Narrative';
@@ -25,6 +25,19 @@ interface HomeClientProps {
 
 export default function HomeClient({ cmsData, audioConfig }: HomeClientProps) {
   const [loading, setLoading] = useState(true);
+
+  // Visit /?reset=1 to clear the local proposal state (YES + pinned date)
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('reset') === '1') {
+        localStorage.removeItem('vally_said_yes');
+        localStorage.removeItem('vally_yes_at');
+        url.searchParams.delete('reset');
+        window.location.replace(url.pathname + url.search + url.hash);
+      }
+    } catch { }
+  }, []);
 
   return (
     <AudioProvider audioConfig={audioConfig}>
