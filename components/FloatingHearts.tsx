@@ -14,7 +14,10 @@ const FloatingHearts: React.FC<{ className?: string }> = ({ className = "" }) =>
     let height = canvas.height = canvas.offsetHeight;
 
     const hearts: Heart[] = [];
-    const heartCount = 75; // Increased count
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    const isSmallScreen = window.matchMedia('(max-width: 767px)').matches;
+    const heartCount = isSmallScreen ? 28 : 75;
     const mouse = { x: -9999, y: -9999 };
     
     class Heart {
