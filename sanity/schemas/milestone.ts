@@ -38,7 +38,7 @@ export const milestone = defineType({
             title: 'Description',
             type: 'text',
             description: 'The story behind this memory. Keep it personal and heartfelt.',
-            validation: (Rule) => Rule.required().min(10).max(500),
+            validation: (Rule) => Rule.required().min(10),
         }),
         defineField({
             name: 'image',

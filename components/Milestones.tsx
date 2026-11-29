@@ -81,7 +81,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
       ref={containerRef}
       // MOBILE: relative positioning, natural flow, 100dvh for address bar
       // DESKTOP: sticky stacking with fixed h-screen
-      className="h-[100dvh] md:sticky md:top-0 md:h-screen w-full overflow-hidden flex flex-col justify-center bg-brand-light border-b border-brand-dark/5"
+      className="min-h-[100dvh] md:sticky md:top-0 md:h-screen w-full overflow-hidden flex flex-col justify-center bg-brand-light border-b border-brand-dark/5"
       style={{ zIndex: index + 1, touchAction: 'pan-y' }}
     >
       {/* === LAYOUT 1: Background Image + Foreground Content === */}
@@ -94,7 +94,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             </div>
           </ParallaxLayer>
 
-          <div className="relative z-10 container mx-auto px-5 md:px-12 flex flex-col md:flex-row items-center justify-center h-full py-8 md:py-0 gap-5 md:gap-20">
+          <div className="relative z-10 container mx-auto px-5 md:px-12 flex flex-col md:flex-row items-center justify-center min-h-full py-8 md:py-0 gap-5 md:gap-20">
             {/* Image */}
             <motion.div
               className="w-full md:w-1/2 cursor-pointer group order-1 md:order-1"
@@ -136,7 +136,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
               <h2 className="font-display text-4xl md:text-8xl text-brand-dark uppercase leading-[0.9] mb-3 md:mb-6">
                 {milestone.title}
               </h2>
-              <p className="font-sans text-sm md:text-lg text-gray-700 leading-relaxed max-w-md mx-auto md:mx-0">
+              <p className="font-sans text-sm md:text-lg text-gray-700 leading-relaxed max-w-md mx-auto md:mx-0 break-words md:max-h-[32vh] md:overflow-y-auto md:pr-2">
                 {milestone.description}
               </p>
             </motion.div>
@@ -146,7 +146,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
 
       {/* === LAYOUT 2: Image + Text Side by Side === */}
       {layoutType === 1 && (
-        <div className="relative w-full h-full bg-[#f0f0f0]">
+        <div className="relative w-full min-h-full bg-[#f0f0f0]">
           {/* Background (desktop only) */}
           {milestone.backgroundImage && (
             <ParallaxLayer scrollYProgress={scrollYProgress} depth={-0.5} className="z-0 hidden md:block">
@@ -159,12 +159,12 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             </ParallaxLayer>
           )}
 
-          <div className="relative z-10 h-full flex flex-col md:flex-row items-center justify-center px-5 md:px-24 py-8 md:py-0 gap-5 md:gap-12">
+          <div className="relative z-10 min-h-full flex flex-col md:flex-row items-center justify-center px-5 md:px-24 py-8 md:py-0 gap-5 md:gap-12">
             {/* Text */}
             <div className="md:w-1/2 text-center md:text-right flex flex-col justify-center order-2 md:order-1 w-full z-20">
               <span className="font-serif italic text-xl md:text-2xl text-brand-red mb-1 block">{milestone.category}</span>
               <h2 className="font-display text-4xl md:text-8xl text-brand-dark uppercase leading-[0.9] mb-3 md:mb-6">{milestone.title}</h2>
-              <p className="font-sans text-sm md:text-lg text-gray-600 leading-relaxed max-w-md ml-auto mr-auto md:mr-0">
+              <p className="font-sans text-sm md:text-lg text-gray-600 leading-relaxed max-w-md ml-auto mr-auto md:mr-0 break-words md:max-h-[30vh] md:overflow-y-auto md:pr-2">
                 {milestone.description}
               </p>
             </div>
@@ -205,9 +205,9 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
 
       {/* === LAYOUT 3: Split — Full portrait photo + text === */}
       {layoutType === 2 && (
-        <div className="relative w-full h-full bg-brand-dark text-white flex flex-col md:flex-row">
+        <div className="relative w-full min-h-full bg-brand-dark text-white flex flex-col md:flex-row">
           {/* Photo side — full height, no crop */}
-          <div className="relative w-full md:w-1/2 h-[60%] md:h-full order-1 md:order-2 cursor-pointer group flex items-center justify-center p-4 md:p-8" onClick={onClick}>
+          <div className="relative w-full md:w-1/2 h-[55vh] md:h-full order-1 md:order-2 cursor-pointer group flex items-center justify-center p-4 md:p-8" onClick={onClick}>
             {/* Blurred fill behind portrait photo */}
             <img
               src={milestone.backgroundImage || milestone.image}
@@ -248,7 +248,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
           </div>
 
           {/* Text side */}
-          <div className="relative w-full md:w-1/2 h-[40%] md:h-full flex flex-col justify-end md:justify-center px-6 md:px-16 pb-6 md:pb-0 order-2 md:order-1">
+          <div className="relative w-full md:w-1/2 flex-1 md:h-full flex flex-col justify-end md:justify-center px-6 md:px-16 py-8 md:py-0 order-2 md:order-1">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -261,7 +261,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
                 {milestone.category}
               </h2>
               <h3 className="font-display text-2xl md:text-4xl uppercase mb-2 md:mb-4 text-white/90">{milestone.title}</h3>
-              <p className="font-sans text-base md:text-lg text-gray-400 leading-relaxed mb-4 md:mb-8">
+              <p className="font-sans text-base md:text-lg text-gray-400 leading-relaxed mb-4 md:mb-8 break-words md:max-h-[28vh] md:overflow-y-auto md:pr-2">
                 {milestone.description}
               </p>
               <div className="text-sm uppercase tracking-widest text-brand-red cursor-pointer hover:text-white transition-colors" onClick={onClick}>
