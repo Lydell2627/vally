@@ -4,15 +4,55 @@ import { motion } from 'framer-motion';
 
 const Footer: React.FC = () => {
   const [hasSaidYes, setHasSaidYes] = useState(false);
+  const [yesAt, setYesAt] = useState<string | null>(null);
+  const [daysTogether, setDaysTogether] = useState<number | null>(null);
 
   // Check proposal status from the API
   useEffect(() => {
+    const readLocal = () => {
+      try {
+        const local = localStorage.getItem('vally_yes_at');
+        if (local) {
+          setHasSaidYes(true);
+          setYesAt(local);
+        }
+        return local;
+      } catch {
+        return null;
+      }
+    };
+
     fetch('/api/metrics')
       .then(res => res.json())
       .then(data => {
-        if (data.hasSaidYes) setHasSaidYes(true);
+        if (data.hasSaidYes) {
+          setHasSaidYes(true);
+          if (data.yesClickedAt) setYesAt(data.yesClickedAt);
+          else readLocal();
+        } else {
+          readLocal();
+        }
       })
-      .catch(() => { });
+      .catch(() => { readLocal(); });
+  }, []);
+
+  useEffect(() => {
+    if (!yesAt) return;
+    const days = Math.max(1, Math.floor((Date.now() - new Date(yesAt).getTime()) / 86400000) + 1);
+    setDaysTogether(days);
+  }, [yesAt]);
+
+  // Live update when she taps YES in the same session
+  useEffect(() => {
+    const onYes = () => {
+      setHasSaidYes(true);
+      try {
+        const local = localStorage.getItem('vally_yes_at');
+        if (local) setYesAt(local);
+      } catch { }
+    };
+    window.addEventListener('vally-yes', onYes);
+    return () => window.removeEventListener('vally-yes', onYes);
   }, []);
 
   const scrollToTop = () => {
@@ -118,6 +158,31 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Days since she said yes */}
+        {hasSaidYes && daysTogether && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="border-t border-white/10 py-10 md:py-14 mb-4 flex flex-col md:flex-row items-center justify-between gap-6"
+          >
+            <div className="text-center md:text-left">
+              <p className="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-1">Officially us since</p>
+              <p className="font-serif italic text-white/70 text-lg">
+                {new Date(yesAt as string).toLocaleDateString('en-IN', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </p>
+            </div>
+            <div className="font-display text-6xl md:text-8xl leading-none text-white">
+              DAY <span className="text-brand-red">{daysTogether}</span>
+            </div>
+          </motion.div>
+        )}
 
         {/* Footer Bottom / Big Text */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between relative overflow-hidden">

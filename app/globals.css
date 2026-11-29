@@ -101,3 +101,22 @@ html::-webkit-scrollbar {
     background-position: 100% 50%
   }
 }
+
+/* Twinkling stars in the hero */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.75) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25) rotate(12deg);
+  }
+}
+
+.twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}

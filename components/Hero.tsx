@@ -3,6 +3,7 @@ import React, { useRef, useEffect } from 'react';
 import { HERO_TEXT } from '../constants';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import FloatingHearts from './FloatingHearts';
+import Starfield from './Starfield';
 import gsap from 'gsap';
 
 
@@ -178,6 +179,7 @@ const Hero: React.FC<HeroProps> = ({ content }) => {
 
       {/* Hearts Container */}
       <FloatingHearts className="z-10 opacity-60" />
+      <Starfield />
 
       {/* Scroll Indicator */}
       <div

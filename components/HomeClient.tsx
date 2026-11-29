@@ -12,6 +12,7 @@ import TermsAndConditions from './TermsAndConditions';
 import Places from './Places';
 import Preloader from './Preloader';
 import AudioPlayer from './AudioPlayer';
+import TapHearts from './TapHearts';
 import AmbientBackground from './AmbientBackground';
 import WhyILikeYou from './WhyILikeYou';
 import Footer from './Footer';
@@ -36,6 +37,7 @@ export default function HomeClient({ cmsData, audioConfig }: HomeClientProps) {
         {!loading && (
           <>
             <AudioPlayer />
+            <TapHearts />
             <AmbientBackground />
 
             <div id="home" className="fixed inset-0 z-0 w-full h-full">

@@ -60,6 +60,11 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
     playSfx(UI_SFX.SUCCESS, 0.6); // Louder chime
     setHasSaidYes(true);
 
+    try {
+      localStorage.setItem('vally_yes_at', new Date().toISOString());
+      window.dispatchEvent(new Event('vally-yes'));
+    } catch { }
+
     // Track yes-click in metrics (triggers email notification)
     fetch('/api/metrics', {
       method: 'POST',
