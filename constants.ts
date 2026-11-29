@@ -23,7 +23,9 @@ export interface Milestone {
   year: string;
   description: string;
   image: string;
+  imageSrcSet?: string;
   backgroundImage?: string;
+  backgroundImageSrcSet?: string;
   images?: string[];
   isSpecial?: boolean;
 }

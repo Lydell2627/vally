@@ -27,6 +27,30 @@ export const isSanityPermissionError = (error: unknown) => {
   return message.includes('insufficientPermissions') || message.toLowerCase().includes('insufficient permissions');
 };
 
+// Responsive image helpers — keep payloads small on phones.
+export const IMAGE_WIDTHS = [480, 800, 1200, 1600];
+
+export const imageUrl = (source: any, width = 1200, quality = 72) => {
+  if (!source) return '';
+  if (typeof source === 'string') return source;
+  try {
+    return (urlFor(source) as any).width(width).quality(quality).auto('format').url();
+  } catch (e) {
+    return '';
+  }
+};
+
+export const imageSrcSet = (source: any, widths: number[] = IMAGE_WIDTHS, quality = 72) => {
+  if (!source || typeof source === 'string') return undefined;
+  const entries = widths
+    .map((w) => {
+      const url = imageUrl(source, w, quality);
+      return url ? `${url} ${w}w` : null;
+    })
+    .filter(Boolean);
+  return entries.length ? entries.join(', ') : undefined;
+};
+
 // Helper to get the URL for files (MP3s, PDFs, etc)
 export const fileUrlFor = (source: any) => {
   if (!source || !source.asset || !source.asset._ref) return null;

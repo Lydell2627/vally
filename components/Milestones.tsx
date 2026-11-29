@@ -90,7 +90,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
           {/* Background (desktop: parallax, mobile: static) */}
           <ParallaxLayer scrollYProgress={scrollYProgress} depth={-2} className="z-0">
             <div className="w-full h-full flex items-center justify-center opacity-10 md:opacity-25">
-              <img src={milestone.backgroundImage || milestone.image} alt="" className="w-[120%] h-[120%] object-cover grayscale" />
+              <img src={milestone.backgroundImage || milestone.image} srcSet={milestone.backgroundImageSrcSet || milestone.imageSrcSet} sizes="100vw" alt="" loading="lazy" decoding="async" className="w-[120%] h-[120%] object-cover grayscale" />
             </div>
           </ParallaxLayer>
 
@@ -106,7 +106,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             >
               <div className="relative overflow-hidden rounded-sm shadow-2xl md:rotate-2 md:group-hover:rotate-0 transition-transform duration-500 w-full h-[45vh] md:h-auto md:max-h-[80vh]">
                 <div className="absolute inset-0 bg-brand-red/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none" />
-                <motion.img style={{ filter: activeFilter }} src={milestone.image} alt={milestone.title} className="w-full h-full object-cover" />
+                <motion.img style={{ filter: activeFilter }} src={milestone.image} srcSet={milestone.imageSrcSet} sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" alt={milestone.title} className="w-full h-full object-cover" />
               </div>
             </motion.div>
 
@@ -136,7 +136,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
           {/* Background (desktop only) */}
           {milestone.backgroundImage && (
             <ParallaxLayer scrollYProgress={scrollYProgress} depth={-0.5} className="z-0 hidden md:block">
-              <motion.img style={{ filter: activeFilter }} src={milestone.backgroundImage} alt="" className="w-full h-full object-cover opacity-20 blur-sm" />
+              <motion.img style={{ filter: activeFilter }} src={milestone.backgroundImage} srcSet={milestone.backgroundImageSrcSet} sizes="100vw" loading="lazy" decoding="async" alt="" className="w-full h-full object-cover opacity-20 blur-sm" />
             </ParallaxLayer>
           )}
           {!milestone.backgroundImage && (
@@ -163,6 +163,10 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
               <motion.img
                 style={{ filter: activeFilter }}
                 src={milestone.image}
+                srcSet={milestone.imageSrcSet}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+                decoding="async"
                 alt={milestone.title}
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
@@ -179,13 +183,21 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             {/* Blurred fill behind portrait photo */}
             <img
               src={milestone.backgroundImage || milestone.image}
+              srcSet={milestone.backgroundImageSrcSet || milestone.imageSrcSet}
+              sizes="100vw"
               alt=""
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-40"
             />
             {/* Framed portrait photo */}
             <div className="relative z-10 w-full h-full border-4 md:border-[6px] border-white/80 shadow-2xl overflow-hidden">
               <img
                 src={milestone.image}
+                srcSet={milestone.imageSrcSet}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+                decoding="async"
                 alt={milestone.title}
                 className="w-full h-full object-cover"
               />

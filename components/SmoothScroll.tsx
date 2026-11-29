@@ -11,36 +11,42 @@ interface SmoothScrollProps {
 
 const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
   useEffect(() => {
-    // Register GSAP ScrollTrigger
     gsap.registerPlugin(ScrollTrigger);
 
-    // Premium Heavy Scroll Configuration
+    // Native scrolling on touch devices and for users who prefer reduced motion.
+    // Smooth-scroll hijacking feels laggy on phones and hurts accessibility.
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(hover: none)').matches;
+
+    if (prefersReduced || isTouch) {
+      ScrollTrigger.refresh();
+      return;
+    }
+
+    // Premium heavy scroll for desktop pointers only
     const lenis = new Lenis({
-      duration: 1.5, // 1.5s duration creates the "heavy" momentum feel
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential ease-out
+      duration: 1.5,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.9, // Slightly < 1 makes the user work a bit more, feeling substantial
-      touchMultiplier: 2.0, // Ensures mobile stays responsive
+      wheelMultiplier: 0.9,
+      touchMultiplier: 2.0,
       infinite: false,
     });
 
-    // --- GSAP Sync Integration ---
     lenis.on('scroll', ScrollTrigger.update);
-    
-    // Use GSAP's ticker to drive Lenis. 
-    // This ensures animations and scroll are calculated in the same frame.
-    gsap.ticker.add((time) => {
+
+    const raf = (time: number) => {
       lenis.raf(time * 1000);
-    });
-    
-    // Disable GSAP's internal smoothing since Lenis is handling the physics
+    };
+
+    gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      gsap.ticker.remove(raf);
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf);
     };
   }, []);
 

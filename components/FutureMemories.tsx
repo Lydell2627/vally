@@ -233,6 +233,10 @@ const FutureMemories: React.FC<FutureMemoriesProps> = ({ content, gallery }) => 
                       {/* Cover Photo */}
                       <img
                         src={entry.image}
+                        srcSet={entry.imageSrcSet}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        loading="lazy"
+                        decoding="async"
                         alt={entry.title}
                         className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
@@ -340,6 +344,10 @@ const FutureMemories: React.FC<FutureMemoriesProps> = ({ content, gallery }) => 
 
                       <img
                         src={currentMemory.image || `https://picsum.photos/seed/${currentIndex + 55}/1920/1080`}
+                        srcSet={currentMemory.imageSrcSet}
+                        sizes="100vw"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain opacity-80"
                         alt={currentMemory.title || 'Future Memory'}
                       />

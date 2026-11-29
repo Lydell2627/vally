@@ -161,14 +161,18 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
             <div className="absolute inset-0 w-full h-full z-0">
               <img
                 src={getImage(place, i)}
+                srcSet={place.imageSrcSet}
+                sizes="100vw"
                 alt={place.name}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             </div>
 
             {/* Content Overlay */}
-            <div className="relative z-10 w-full h-full flex flex-col justify-end p-8 md:p-20 pointer-events-none">
+            <div className="relative z-10 w-full h-full flex flex-col justify-end px-6 pt-8 pb-32 md:p-20 pointer-events-none">
               <div className="place-content-inner max-w-4xl">
                 <div className="overflow-hidden mb-2">
                   <span className="inline-block px-3 py-1 bg-brand-red text-white text-xs font-display uppercase tracking-widest rounded-sm mb-4">
