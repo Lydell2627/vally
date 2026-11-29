@@ -62,7 +62,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative bg-brand-dark text-white pt-20 md:pt-32 pb-12 overflow-hidden border-t border-white/10 z-20">
+    <footer className="relative bg-brand-dark text-white pt-16 md:pt-32 pb-[calc(2rem+env(safe-area-inset-bottom))] overflow-hidden border-t border-white/10 z-20">
 
       {/* Background Ambience */}
       <div className="absolute inset-0 pointer-events-none">
@@ -71,7 +71,7 @@ const Footer: React.FC = () => {
       </div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row justify-between gap-12 md:gap-8 mb-20 md:mb-32">
+        <div className="flex flex-col md:flex-row justify-between gap-10 md:gap-12 mb-14 md:mb-24">
 
           {/* Left: Branding & CTA */}
           <div className="md:w-1/2">
@@ -107,8 +107,8 @@ const Footer: React.FC = () => {
               className="inline-flex items-center gap-4 mt-8 md:mt-12 group cursor-pointer"
             >
               <div className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-brand-red group-hover:border-brand-red transition-all duration-500">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="group-hover:-rotate-90 transition-transform duration-500">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="group-hover:-translate-y-1 transition-transform duration-500">
+                  <path d="M12 19V5M5 12l7-7 7 7" />
                 </svg>
               </div>
               <span className="font-display uppercase tracking-widest text-xs md:text-sm group-hover:translate-x-2 transition-transform duration-300">Back to Top</span>
@@ -116,10 +116,10 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Right: Info Grid */}
-          <div className="md:w-1/3 grid grid-cols-2 gap-8">
+          <div className="w-full md:w-1/3 grid grid-cols-2 gap-6 md:gap-8">
             <div>
-              <h3 className="font-display text-sm uppercase tracking-widest text-brand-red mb-6">Navigation</h3>
-              <ul className="space-y-4 font-serif text-base md:text-lg text-white/60">
+              <h3 className="font-display text-sm uppercase tracking-widest text-brand-red mb-5 md:mb-6">Navigation</h3>
+              <ul className="space-y-3 md:space-y-4 font-serif text-base md:text-lg text-white/60">
                 <li className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('home')}>Home</li>
                 <li className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('memories')}>Memories</li>
                 <li className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('future')}>Future</li>
@@ -128,24 +128,24 @@ const Footer: React.FC = () => {
             </div>
 
             <div>
-              <h3 className="font-display text-sm uppercase tracking-widest text-brand-red mb-6">Connect</h3>
-              <ul className="space-y-4 font-serif text-base md:text-lg text-white/60">
+              <h3 className="font-display text-sm uppercase tracking-widest text-brand-red mb-5 md:mb-6">Connect</h3>
+              <ul className="space-y-3 md:space-y-4 font-serif text-base md:text-lg text-white/60">
                 <li><a href="https://www.instagram.com/lydellldsouzaa?igsh=MTVtbDczNXNlcXlrdQ%3D%3D&utm_source=qr" className="hover:text-white transition-colors">Instagram</a></li>
                 <li><a href="https://open.spotify.com/playlist/7HFXYmCv2e715KwRqRMl2A?si=cce034bce0fe4f84" className="hover:text-white transition-colors">Spotify</a></li>
                 <li><a href="https://wa.me/918970689128" className="hover:text-white transition-colors">Message Me</a></li>
               </ul>
-              <div className="mt-8 p-4 bg-white/5 rounded-lg border border-white/10 hidden md:block">
-                <p className="text-xs uppercase tracking-widest text-white/40 mb-1">Status</p>
+              <div className="mt-6 md:mt-8 p-3 md:p-4 bg-white/5 rounded-lg border border-white/10">
+                <p className="text-[10px] md:text-xs uppercase tracking-widest text-white/40 mb-1">Status</p>
                 <div className="flex items-center gap-2">
                   {hasSaidYes ? (
                     <>
                       <span className="w-2 h-2 bg-brand-red rounded-full animate-pulse" />
-                      <span className="font-display text-sm">She said yes! 💖</span>
+                      <span className="font-display text-xs md:text-sm">She said yes! 💖</span>
                     </>
                   ) : (
                     <>
                       <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                      <span className="font-display text-sm">Waiting for you</span>
+                      <span className="font-display text-xs md:text-sm">Waiting for you</span>
                     </>
                   )}
                 </div>
@@ -180,23 +180,21 @@ const Footer: React.FC = () => {
         )}
 
         {/* Footer Bottom / Big Text */}
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
-          <p className="font-display text-xs md:text-sm tracking-widest text-white/30 z-10 relative text-center md:text-left">
-            EST. {new Date().getFullYear()} © JUST US
-          </p>
-
-          <p className="font-serif italic text-white/40 z-10 relative mt-4 md:mt-0 text-center md:text-right">
-            Designed with hope.
-          </p>
-
-          {/* Massive Watermark */}
-          <motion.div
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-5 whitespace-nowrap"
-          >
-            <h1 className="font-display text-[20vw] md:text-[15vw] leading-none uppercase">
+        <div className="border-t border-white/10 pt-8 md:pt-10">
+          <div aria-hidden className="text-center pointer-events-none select-none overflow-hidden">
+            <span className="font-display text-[24vw] md:text-[11vw] leading-[0.72] uppercase text-white/[0.06] whitespace-nowrap">
               Vally
-            </h1>
-          </motion.div>
+            </span>
+          </div>
+
+          <div className="mt-4 md:mt-6 flex flex-col items-center gap-2 md:flex-row md:justify-between md:gap-0">
+            <p className="font-display text-xs md:text-sm tracking-widest text-white/40 text-center md:text-left">
+              EST. {new Date().getFullYear()} © JUST US
+            </p>
+            <p className="font-serif italic text-white/40 text-center md:text-right">
+              Designed with hope.
+            </p>
+          </div>
         </div>
       </div>
     </footer>
