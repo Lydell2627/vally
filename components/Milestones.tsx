@@ -46,6 +46,62 @@ const ParallaxLayer: React.FC<LayerProps> = ({ children, className = "", depth =
   );
 };
 
+// --- Description preview box with expand toggle ---
+
+const DescriptionBox: React.FC<{ text: string; dark?: boolean; className?: string }> = ({
+  text,
+  dark = false,
+  className = '',
+}) => {
+  const [expanded, setExpanded] = useState(false);
+  const needsToggle = text.trim().length > 160;
+
+  return (
+    <div
+      className={`relative w-full max-w-md rounded-xl border p-4 md:p-5 text-left ${
+        dark
+          ? 'border-white/15 bg-white/[0.04]'
+          : 'border-brand-dark/10 bg-white/70 shadow-[0_8px_30px_-18px_rgba(0,0,0,0.35)]'
+      } md:max-h-[42vh] md:overflow-y-auto ${className}`}
+    >
+      <p
+        className={`font-serif text-lg md:text-xl italic leading-relaxed whitespace-pre-line ${
+          dark ? 'text-white/85' : 'text-brand-dark/85'
+        } ${!expanded && needsToggle ? 'line-clamp-3' : ''}`}
+      >
+        {text}
+      </p>
+
+      {needsToggle && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            setExpanded((prev) => !prev);
+          }}
+          className={`mt-4 inline-flex items-center gap-2 font-display text-[11px] md:text-xs uppercase tracking-[0.2em] transition-colors ${
+            dark ? 'text-brand-red hover:text-white' : 'text-brand-red hover:text-brand-dark'
+          }`}
+        >
+          {expanded ? 'Show less' : 'Read the full story'}
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+};
+
 // --- Milestone Card ---
 
 interface MilestoneCardProps {
@@ -123,9 +179,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
               <h2 className="font-display text-4xl md:text-8xl text-brand-dark uppercase leading-[0.9] mb-3 md:mb-6">
                 {milestone.title}
               </h2>
-              <p className="font-serif text-xl md:text-2xl italic leading-relaxed text-brand-dark/85 max-w-md mx-auto md:mx-0 break-words md:max-h-[32vh] md:overflow-y-auto md:pr-2">
-                {milestone.description}
-              </p>
+              <DescriptionBox text={milestone.description} className="mx-auto md:mx-0" />
             </motion.div>
           </div>
         </>
@@ -151,9 +205,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
             <div className="md:w-1/2 text-center md:text-right flex flex-col justify-center order-2 md:order-1 w-full z-20">
               <span className="font-serif italic text-xl md:text-2xl text-brand-red mb-1 block">{milestone.category}</span>
               <h2 className="font-display text-4xl md:text-8xl text-brand-dark uppercase leading-[0.9] mb-3 md:mb-6">{milestone.title}</h2>
-              <p className="font-serif text-xl md:text-2xl italic leading-relaxed text-brand-dark/80 max-w-md ml-auto mr-auto md:mr-0 break-words md:border-r-2 md:border-brand-red/40 md:pr-5 md:max-h-[30vh] md:overflow-y-auto">
-                {milestone.description}
-              </p>
+              <DescriptionBox text={milestone.description} className="ml-auto mr-auto md:mr-0" />
             </div>
 
             {/* Image */}
@@ -248,9 +300,7 @@ const MilestoneCard: React.FC<MilestoneCardProps> = ({ milestone, index, layoutT
                 {milestone.category}
               </h2>
               <h3 className="font-display text-2xl md:text-4xl uppercase mb-2 md:mb-4 text-white/90">{milestone.title}</h3>
-              <p className="font-serif text-xl md:text-2xl italic leading-relaxed text-white/85 mb-4 md:mb-8 pl-4 border-l-2 border-brand-red/60 break-words md:max-h-[28vh] md:overflow-y-auto md:pr-2">
-                {milestone.description}
-              </p>
+              <DescriptionBox text={milestone.description} dark className="mb-4 md:mb-8" />
               <div className="text-sm uppercase tracking-widest text-brand-red cursor-pointer hover:text-white transition-colors" onClick={onClick}>
                 Tap to view memory →
               </div>
