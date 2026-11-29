@@ -21,6 +21,12 @@ export const urlFor = (source: any) => {
   return builder.image(source);
 };
 
+// Detects Sanity write failures caused by a read-only (viewer) API token.
+export const isSanityPermissionError = (error: unknown) => {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.includes('insufficientPermissions') || message.toLowerCase().includes('insufficient permissions');
+};
+
 // Helper to get the URL for files (MP3s, PDFs, etc)
 export const fileUrlFor = (source: any) => {
   if (!source || !source.asset || !source.asset._ref) return null;

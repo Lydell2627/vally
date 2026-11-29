@@ -104,11 +104,11 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
   const getNoButtonText = () => {
     const texts = [
       "No",
-      "Are you sure?",
-      "Look at the T&C again!",
-      "Free food though...",
-      "I promise to behave",
-      "Just one date?",
+      "Wait, really?",
+      "Read the fine print!",
+      "I'll bring you coffee",
+      "I'm not going anywhere",
+      "Be mine?",
       "Please?"
     ];
     return texts[Math.min(noCount, texts.length - 1)];
@@ -121,7 +121,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
   return (
     <section id="proposal" ref={containerRef} className="relative min-h-screen bg-brand-red flex flex-col justify-between overflow-hidden py-20">
       <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-        <h1 className="font-display text-[40vw] text-white leading-none">PLEASE</h1>
+        <h1 className="font-display text-[40vw] text-white leading-none">MINE</h1>
       </div>
 
       {/* Stickers Overlay */}
@@ -141,7 +141,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
       </div>
 
       <div className="z-10 w-full">
-        <Marquee text="TAKE A CHANCE ON ME?" className="text-white" />
+        <Marquee text="BE MINE?" className="text-white" />
       </div>
 
       <div className="flex-1 flex flex-col items-center justify-center z-20 px-4 text-center">
@@ -159,7 +159,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
               </h2>
 
               <h1 className="font-display text-5xl md:text-8xl text-white uppercase leading-none">
-                Can I take you<br />on a date?
+                Be mine.
               </h1>
 
               <div className="flex flex-col md:flex-row items-center gap-6 mt-8 w-full md:w-auto px-6 md:px-0">
@@ -171,7 +171,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
                   whileTap={{ scale: getYesButtonSize() * 0.95 }}
                   className="bg-white text-brand-red px-12 py-4 font-display text-lg md:text-3xl uppercase tracking-wider hover:bg-brand-gray transition-colors rounded-sm shadow-xl w-full md:w-auto"
                 >
-                  OKAY, ONE DATE
+                  YES, I'M YOURS
                 </motion.button>
 
                 <motion.button
@@ -193,14 +193,14 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
               className="flex flex-col items-center gap-6 md:gap-8"
             >
               <h1 className="font-display text-6xl md:text-[10rem] text-white leading-none">
-                IT'S A DATE!
+                IT'S OFFICIAL
               </h1>
               <p className="font-serif italic text-xl md:text-4xl text-white opacity-90 max-w-2xl px-4">
-                You won't regret this. <br /> I'll text you the details.
+                You just made me the happiest man alive. <br /> It's you and me now.
               </p>
               <div className="mt-8">
                 <div className="bg-white p-4 rotate-3 shadow-2xl">
-                  <p className="font-display text-brand-dark text-lg md:text-xl uppercase">ADMIT ONE: BEST DATE EVER</p>
+                  <p className="font-display text-brand-dark text-lg md:text-xl uppercase">ADMIT ONE: WORLD'S BEST GIRLFRIEND</p>
                 </div>
               </div>
             </motion.div>
@@ -209,7 +209,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
       </div>
 
       <div className="z-10 w-full mt-auto">
-        <Marquee text="JUST  ONE CHANCE" reverse className="text-white" />
+        <Marquee text="JUST US" reverse className="text-white" />
       </div>
     </section>
   );

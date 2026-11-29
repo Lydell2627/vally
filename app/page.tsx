@@ -104,7 +104,7 @@ export default function Home() {
             })),
             metrics: {
               reactionImages: data.metrics?.reactionImages?.map((img: any) => resolveImage(img)) || [],
-              reactionSounds: data.metrics?.reactionSounds?.map((snd: any) => snd.asset ? fileUrlFor(snd.asset) : '') || [],
+              reactionSounds: data.metrics?.reactionSounds?.map((snd: any) => fileUrlFor(snd)).filter(Boolean) || [],
             }
           };
           setCmsData(processed);

@@ -1,18 +1,19 @@
 
 
 export const HERO_TEXT = {
-  top: "JUST ONE",
-  bottom: "CHANCE",
-  subtitle: "MY SIDE OF THE STORY ©"
+  top: "MAKE IT",
+  bottom: "OFFICIAL",
+  subtitle: "OUR NEXT CHAPTER ©"
 };
 
+
 export const NARRATIVE = [
-  "I know you aren't looking for anything right now.",
-  "I know the timing might feel wrong.",
-  "But I also know that some connections are rare.",
-  "We've had moments that felt like more than just 'hanging out'.",
-  "So I wrote this not to pressure you, but to tell you my truth.",
-  "I don't want a label. I just want a chance to show you what could be."
+  "Somewhere between the first date and this moment, something changed.",
+  "I stopped wondering if I liked you and started wondering how to keep you.",
+  "I'm not asking for a chance anymore. I've had those, and you made every one count.",
+  "I'm asking for the ordinary things — the good mornings, the bad days, the plans we make and break.",
+  "I don't need a grand story. I just want the real one, with you in it.",
+  "So this isn't a proposal for a date. It's a proposal for us."
 ];
 
 export interface Milestone {
@@ -140,16 +141,16 @@ export const PLACES = [
 
 export const TERMS_AND_CONDITIONS = [
   {
-    title: "Clause 1: The 'No Pressure' Policy",
-    content: "This date comes with zero expectations. If you don't feel a spark, we go back to being friends. No awkwardness, no drama."
+    title: "Clause 1: The Official Title",
+    content: "From this moment, 'us' has a name. Boyfriend and girlfriend. I plan on using mine a lot."
   },
   {
-    title: "Clause 2: Food & Drinks",
-    content: "All expenses for food, drinks, and snacks will be covered by the 'Proposer' (Me). You just have to bring your appetite."
+    title: "Clause 2: The Good Days",
+    content: "I get the good days: road trips, playlists, 2 a.m. conversations, and every plan we make at 11 p.m. and actually keep."
   },
   {
-    title: "Clause 3: The Exit Strategy",
-    content: "If at any point you are bored, you can use the code word 'Pineapple'. We will immediately leave and get ice cream instead."
+    title: "Clause 3: The Bad Days",
+    content: "I also get the bad ones. You don't have to be okay around me. I'm not going anywhere."
   },
   {
     title: "Clause 4: Bad Jokes",
@@ -157,7 +158,7 @@ export const TERMS_AND_CONDITIONS = [
   },
   {
     title: "Clause 5: Hoodie Theft Protocol",
-    content: "If you get cold, my hoodie is legally yours for the duration of the evening. Long-term custody is subject to negotiation."
+    content: "If you get cold, my hoodie is legally yours. Indefinitely. I'm told this is how relationships work."
   },
   {
     title: "Clause 6: Spider Defense Pact",
@@ -170,6 +171,14 @@ export const TERMS_AND_CONDITIONS = [
   {
     title: "Clause 8: Aux Cord Veto",
     content: "You have full DJ privileges. However, I reserve the right to veto any track that sounds like a lawnmower or a sad whale."
+  },
+  {
+    title: "Clause 9: The First-To-Know Rule",
+    content: "You're the first person I want to tell about my day, good or bad. That isn't going to change."
+  },
+  {
+    title: "Clause 10: No Expiry Date",
+    content: "This one isn't a trial run. It gets renewed every morning, for as long as you'll have me."
   }
 ];
 

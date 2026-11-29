@@ -1,7 +1,7 @@
 
 import { createClient } from 'next-sanity';
 import { NextResponse } from 'next/server';
-import { projectId, dataset, apiVersion } from '../../../lib/sanity';
+import { projectId, dataset, apiVersion, isSanityPermissionError } from '../../../lib/sanity';
 
 export async function POST(request: Request) {
   try {
@@ -36,6 +36,13 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
+    if (isSanityPermissionError(error)) {
+      console.error("Sanity save rejected: SANITY_API_TOKEN is read-only. Regenerate it with Editor permissions.");
+      return NextResponse.json(
+        { error: 'SANITY_API_TOKEN is read-only. Regenerate it with Editor (write) permissions in Sanity.' },
+        { status: 403 }
+      );
+    }
     console.error("Sanity save error:", error);
     return NextResponse.json({ error: 'Failed to save entry' }, { status: 500 });
   }

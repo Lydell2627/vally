@@ -135,8 +135,8 @@ const Hero: React.FC<HeroProps> = ({ content }) => {
           className="relative mb-12 md:mb-16"
           style={{ y: yText, opacity }}
         >
-          <h3 className="font-serif italic text-3xl md:text-4xl tracking-wide leading-relaxed drop-shadow-sm max-w-[85%] mx-auto">
-            I know you're hesitant.<br />But hear me out.
+          <h3 className="font-serif italic text-3xl md:text-4xl tracking-wide leading-relaxed drop-shadow-sm max-w-[90vw] md:max-w-none mx-auto md:whitespace-nowrap">
+            We've had the dates.<br />Now I want the rest.
           </h3>
         </motion.div>
 
@@ -145,7 +145,7 @@ const Hero: React.FC<HeroProps> = ({ content }) => {
           style={{ y: yText, opacity }}
         >
           {/* TOP LINE (Split into words) */}
-          <div className="flex gap-[0.25em] z-20 relative">
+          <div className="flex gap-[3vw] md:gap-[2vw] z-20 relative">
             {topWords.map((word, i) => (
               <span
                 key={i}

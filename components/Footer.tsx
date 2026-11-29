@@ -47,9 +47,9 @@ const Footer: React.FC = () => {
               className="font-display text-5xl md:text-7xl uppercase leading-[0.9] mb-6 md:mb-8"
             >
               {hasSaidYes ? (
-                <>It's a<br /><span className="text-brand-red">Date! 💖</span></>
+                <>It's<br /><span className="text-brand-red">Official! 💖</span></>
               ) : (
-                <>This could be<br /><span className="text-brand-red">The Start.</span></>
+                <>This is<br /><span className="text-brand-red">The Next Chapter.</span></>
               )}
             </motion.h2>
             <motion.p
@@ -60,7 +60,7 @@ const Footer: React.FC = () => {
             >
               {hasSaidYes
                 ? "She said yes. The best chapter starts now."
-                : "All great stories start with a single \"Yes\". Or at least a \"Maybe\"."
+                : "The dates were the intro. This is the part I actually wanted."
               }
             </motion.p>
 
@@ -122,7 +122,7 @@ const Footer: React.FC = () => {
         {/* Footer Bottom / Big Text */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
           <p className="font-display text-xs md:text-sm tracking-widest text-white/30 z-10 relative text-center md:text-left">
-            EST. {new Date().getFullYear()} © JUST A CHANCE
+            EST. {new Date().getFullYear()} © JUST US
           </p>
 
           <p className="font-serif italic text-white/40 z-10 relative mt-4 md:mt-0 text-center md:text-right">
