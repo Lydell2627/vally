@@ -29,10 +29,25 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
   const [dreamSpot, setDreamSpot] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Phones get a stacked card layout instead of the pinned horizontal panels
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   // --- GSAP SCROLL TRIGGER LOGIC ---
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+
+    if (isMobile || window.matchMedia('(max-width: 767px)').matches) {
+      ScrollTrigger.refresh();
+      return;
+    }
 
     if (!triggerRef.current || !containerRef.current) return;
 
@@ -102,7 +117,7 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
     }, triggerRef);
 
     return () => ctx.revert();
-  }, [placesData]);
+  }, [placesData, isMobile]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -137,71 +152,134 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
   };
 
   return (
-    <div ref={triggerRef} className="relative w-full h-screen bg-brand-dark overflow-hidden">
+    <div ref={triggerRef} className="relative w-full bg-brand-dark overflow-hidden md:h-screen">
 
-      {/* Fixed Header */}
-      <div className="absolute top-6 left-6 md:top-10 md:left-10 z-[60] pointer-events-none">
-        <div className="bg-black/30 backdrop-blur-md border border-white/10 px-6 py-4 rounded-2xl shadow-2xl">
-          <h2 className="font-display text-2xl md:text-3xl uppercase tracking-wider leading-none text-white">
-            Places I Wanna<br />
-            <span className="text-brand-red">Go With You</span>
-          </h2>
-        </div>
-      </div>
+      {isMobile ? (
+        /* MOBILE: stacked cards — image, then text below, nothing overlapped */
+        <div className="px-5 pt-24 pb-20">
+          <div className="mb-10">
+            <h2 className="font-display text-3xl uppercase tracking-wider leading-none text-white">
+              Places I Wanna<br />
+              <span className="text-brand-red">Go With You</span>
+            </h2>
+            <div className="w-14 h-1 bg-brand-red mt-4" />
+          </div>
 
-      {/* Main Container for GSAP Panels */}
-      <div ref={containerRef} className="relative w-full h-full">
-
-        {placesData.map((place, i) => (
-          <div
-            key={i}
-            className="place-panel absolute inset-0 w-full h-full bg-brand-dark overflow-hidden flex flex-col md:flex-row shadow-[-50px_0_50px_-20px_rgba(0,0,0,0.5)]"
-          >
-            {/* Full Screen Background Image */}
-            <div className="absolute inset-0 w-full h-full z-0">
-              <img
-                src={getImage(place, i)}
-                srcSet={place.imageSrcSet}
-                sizes="100vw"
-                alt={place.name}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            </div>
-
-            {/* Content Overlay */}
-            <div className="relative z-10 w-full h-full flex flex-col justify-end px-6 pt-8 pb-32 md:p-20 pointer-events-none">
-              <div className="place-content-inner max-w-4xl">
-                <div className="overflow-hidden mb-2">
-                  <span className="inline-block px-3 py-1 bg-brand-red text-white text-xs font-display uppercase tracking-widest rounded-sm mb-4">
+          <div className="flex flex-col gap-12">
+            {placesData.map((place, i) => (
+              <article key={i} className="flex flex-col">
+                <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl">
+                  <img
+                    src={getImage(place, i)}
+                    srcSet={place.imageSrcSet}
+                    sizes="100vw"
+                    alt={place.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                  <span className="absolute top-4 left-4 px-3 py-1 bg-brand-red text-white text-[10px] font-display uppercase tracking-widest rounded-sm">
                     Destination 0{i + 1}
                   </span>
                 </div>
 
-                <div className="overflow-hidden pt-2">
-                  <h1 className="font-display text-4xl md:text-[clamp(2.5rem,5vw,6rem)] uppercase text-white leading-[0.9] mb-4 drop-shadow-2xl break-words hyphens-auto w-full">
+                <div className="pt-5">
+                  {place.subtitle && (
+                    <span className="font-serif italic text-brand-red text-lg block mb-1">
+                      {place.subtitle}
+                    </span>
+                  )}
+                  <h3 className="font-display text-3xl uppercase text-white leading-[0.95] mb-3">
                     {place.name}
-                  </h1>
+                  </h3>
+                  {place.description && (
+                    <p className="font-serif text-base text-white/75 leading-relaxed italic border-l-2 border-brand-red pl-4">
+                      {place.description}
+                    </p>
+                  )}
                 </div>
+              </article>
+            ))}
+          </div>
 
-                <div className="overflow-hidden">
-                  <p className="font-serif text-lg md:text-3xl text-white/90 max-w-2xl drop-shadow-lg leading-relaxed italic border-l-2 border-brand-red pl-6">
-                    "{place.subtitle || 'Adventure'}: {place.description}"
-                  </p>
-                </div>
-              </div>
+          <button
+            onClick={handleOpenModal}
+            className="mt-12 w-full flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-brand-red text-white shadow-xl active:scale-[0.98] transition-transform"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span className="font-display text-xs uppercase tracking-widest">Suggest a Spot</span>
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* Fixed Header */}
+          <div className="absolute top-6 left-6 md:top-10 md:left-10 z-[60] pointer-events-none">
+            <div className="bg-black/30 backdrop-blur-md border border-white/10 px-6 py-4 rounded-2xl shadow-2xl">
+              <h2 className="font-display text-2xl md:text-3xl uppercase tracking-wider leading-none text-white">
+                Places I Wanna<br />
+                <span className="text-brand-red">Go With You</span>
+              </h2>
             </div>
           </div>
-        ))}
 
-      </div>
+          {/* Main Container for GSAP Panels */}
+          <div ref={containerRef} className="relative w-full h-full">
 
-      {/* Suggestion Button — compact on mobile */}
+            {placesData.map((place, i) => (
+              <div
+                key={i}
+                className="place-panel absolute inset-0 w-full h-full bg-brand-dark overflow-hidden flex flex-col md:flex-row shadow-[-50px_0_50px_-20px_rgba(0,0,0,0.5)]"
+              >
+                {/* Full Screen Background Image */}
+                <div className="absolute inset-0 w-full h-full z-0">
+                  <img
+                    src={getImage(place, i)}
+                    srcSet={place.imageSrcSet}
+                    sizes="100vw"
+                    alt={place.name}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                </div>
+
+                {/* Content Overlay */}
+                <div className="relative z-10 w-full h-full flex flex-col justify-end px-6 pt-8 pb-32 md:p-20 pointer-events-none">
+                  <div className="place-content-inner max-w-4xl">
+                    <div className="overflow-hidden mb-2">
+                      <span className="inline-block px-3 py-1 bg-brand-red text-white text-xs font-display uppercase tracking-widest rounded-sm mb-4">
+                        Destination 0{i + 1}
+                      </span>
+                    </div>
+
+                    <div className="overflow-hidden pt-2">
+                      <h1 className="font-display text-4xl md:text-[clamp(2.5rem,5vw,6rem)] uppercase text-white leading-[0.9] mb-4 drop-shadow-2xl break-words hyphens-auto w-full">
+                        {place.name}
+                      </h1>
+                    </div>
+
+                    <div className="overflow-hidden">
+                      <p className="font-serif text-lg md:text-3xl text-white/90 max-w-2xl drop-shadow-lg leading-relaxed italic border-l-2 border-brand-red pl-6">
+                        "{place.subtitle || 'Adventure'}: {place.description}"
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+          </div>
+        </>
+      )}
+
+      {/* Suggestion Button — desktop floating, mobile has its own CTA above */}
       <button
         onClick={handleOpenModal}
-        className="absolute bottom-20 md:bottom-8 right-4 md:right-8 z-[70] group flex items-center gap-2 px-3 py-3 md:px-5 md:py-3 rounded-full bg-brand-red/90 text-white backdrop-blur-md hover:bg-white hover:text-brand-red transition-all duration-300 shadow-xl"
+        className="hidden md:flex absolute bottom-8 right-8 z-[70] group items-center gap-2 px-5 py-3 rounded-full bg-brand-red/90 text-white backdrop-blur-md hover:bg-white hover:text-brand-red transition-all duration-300 shadow-xl"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
           <path d="M12 5v14M5 12h14" />
