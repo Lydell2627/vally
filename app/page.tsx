@@ -57,10 +57,11 @@ async function getContent() {
     const data = await client.fetch(QUERY);
     if (!data) return { cmsData: null, audioConfig: undefined };
 
-    // Audio tracks — background & reel
+    // Audio tracks — background & reel. Prefer an external high-quality
+    // source (320kbps / WAV) over the uploaded file when one is provided.
     const config: any = {};
     data.audioTracks?.forEach((track: any) => {
-      const url = track.file ? fileUrlFor(track.file) : track.url;
+      const url = track.url || (track.file ? fileUrlFor(track.file) : undefined);
       if (url && track.role) {
         if (track.role === 'background') {
           config.backgroundUrl = url;

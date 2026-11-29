@@ -33,13 +33,13 @@ export const audioTrack = defineType({
             options: {
                 accept: 'audio/*',
             },
-            description: 'Upload an MP3 or WAV file directly.',
+            description: 'Upload an MP3 (320 kbps) or WAV for full quality. Files are served as-is, so upload the best master you have.',
         }),
         defineField({
             name: 'url',
-            title: 'Audio URL (External)',
+            title: 'High-Quality URL (External)',
             type: 'url',
-            description: 'OR paste a direct link to an externally hosted audio file.',
+            description: 'Optional: a direct link to a higher-quality file (320 kbps / WAV / FLAC). When set, this is used instead of the upload.',
         }),
         defineField({
             name: 'volume',

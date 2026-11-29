@@ -94,12 +94,14 @@ export const AudioProvider: React.FC<{ children: React.ReactNode; audioConfig?: 
     if (!bg) return;
 
     if (isPlayingRef.current) {
-      bg.pause();
+      bg.fade(bg.volume(), 0, 400);
+      bg.once('fade', () => bg.pause());
       setIsPlaying(false);
       userPausedRef.current = true;
     } else {
+      bg.volume(0);
       bg.play();
-      bg.volume(bgVolume);
+      bg.fade(0, bgVolume, 900);
       setIsPlaying(true);
       userPausedRef.current = false;
     }
@@ -109,7 +111,8 @@ export const AudioProvider: React.FC<{ children: React.ReactNode; audioConfig?: 
   const pauseBg = useCallback(() => {
     const bg = bgHowlRef.current;
     if (bg && isPlayingRef.current) {
-      bg.pause();
+      bg.fade(bg.volume(), 0, 500);
+      bg.once('fade', () => bg.pause());
       setIsPlaying(false);
     }
   }, []);
@@ -118,8 +121,9 @@ export const AudioProvider: React.FC<{ children: React.ReactNode; audioConfig?: 
   const resumeBg = useCallback(() => {
     const bg = bgHowlRef.current;
     if (bg && !isPlayingRef.current && !userPausedRef.current) {
+      bg.volume(0);
       bg.play();
-      bg.volume(bgVolume);
+      bg.fade(0, bgVolume, 900);
       setIsPlaying(true);
     }
   }, [bgVolume]);
@@ -138,10 +142,11 @@ export const AudioProvider: React.FC<{ children: React.ReactNode; audioConfig?: 
       src: [reelUrl],
       html5: true,
       loop: false,
-      volume: reelVolume,
+      volume: 0,
     });
     reelHowlRef.current = reel;
     reel.play();
+    reel.fade(0, reelVolume, 700);
     setReelActive(true);
   }, [reelUrl, reelVolume]);
 
@@ -149,8 +154,11 @@ export const AudioProvider: React.FC<{ children: React.ReactNode; audioConfig?: 
   const stopReel = useCallback(() => {
     const reel = reelHowlRef.current;
     if (reel) {
-      reel.stop();
-      reel.unload();
+      reel.fade(reel.volume(), 0, 400);
+      reel.once('fade', () => {
+        reel.stop();
+        reel.unload();
+      });
       reelHowlRef.current = null;
     }
     setReelActive(false);
