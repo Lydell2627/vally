@@ -78,31 +78,9 @@ html::-webkit-scrollbar {
     -webkit-text-stroke: 1px white;
   }
 
-  /* Skip expensive decorative layers on phones */
+  /* Keep the film grain, just lighter so art direction survives */
   .grain-overlay {
-    display: none;
-  }
-
-  .animate-gradient-subtle {
-    animation: none;
-    background: var(--background);
-  }
-}
-
-/* Respect the OS-level reduced motion preference for decorative layers only.
-   Keep the marquees and micro-interactions moving — they carry the design. */
-@media (prefers-reduced-motion: reduce) {
-  .grain-overlay {
-    display: none;
-  }
-
-  .animate-gradient-subtle {
-    animation: none;
-    background: var(--background);
-  }
-
-  html {
-    scroll-behavior: auto;
+    opacity: 0.03;
   }
 }
 

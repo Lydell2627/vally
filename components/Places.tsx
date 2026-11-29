@@ -1,7 +1,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
 import { PLACES } from '../constants';
-import { useInView } from 'framer-motion';
+import { useInView, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -167,7 +167,14 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
 
           <div className="flex flex-col gap-12">
             {placesData.map((place, i) => (
-              <article key={i} className="flex flex-col">
+              <motion.article
+                key={i}
+                className="flex flex-col"
+                initial={{ opacity: 0, y: 48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl">
                   <img
                     src={getImage(place, i)}
@@ -199,7 +206,7 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
                     </p>
                   )}
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
 

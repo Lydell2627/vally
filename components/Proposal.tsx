@@ -1,5 +1,5 @@
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import Marquee from './Marquee';
 import { useAudio } from './AudioProvider';
@@ -40,6 +40,21 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
   const containerRef = useRef(null);
   const { playSfx } = useAudio();
   const isInView = useInView(containerRef, { amount: 0.5 });
+
+  // One-shot celebration for the "Yes" moment
+  const burst = useMemo(() => {
+    const symbols = ['❤', '💖', '✨', '♥', '✦'];
+    return Array.from({ length: 30 }, (_, i) => ({
+      id: i,
+      x: (Math.random() - 0.5) * 420,
+      y: -160 - Math.random() * 460,
+      rotate: (Math.random() - 0.5) * 160,
+      delay: Math.random() * 0.5,
+      duration: 1.8 + Math.random() * 1.6,
+      size: 18 + Math.random() * 28,
+      symbol: symbols[Math.floor(Math.random() * symbols.length)],
+    }));
+  }, []);
 
   const handleYes = () => {
     playSfx(UI_SFX.SUCCESS, 0.6); // Louder chime
@@ -140,6 +155,26 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
         </AnimatePresence>
       </div>
 
+      {/* Celebration burst on YES */}
+      <AnimatePresence>
+        {hasSaidYes && (
+          <div className="absolute inset-0 z-40 pointer-events-none overflow-hidden">
+            {burst.map((p) => (
+              <motion.span
+                key={p.id}
+                initial={{ opacity: 1, x: 0, y: 0, scale: 0.4, rotate: 0 }}
+                animate={{ opacity: 0, x: p.x, y: p.y, scale: 1.15, rotate: p.rotate }}
+                transition={{ duration: p.duration, delay: p.delay, ease: 'easeOut' }}
+                className="absolute left-1/2 top-1/2 text-white select-none"
+                style={{ fontSize: p.size }}
+              >
+                {p.symbol}
+              </motion.span>
+            ))}
+          </div>
+        )}
+      </AnimatePresence>
+
       <div className="z-10 w-full">
         <Marquee text="BE MINE?" className="text-white" />
       </div>
@@ -158,9 +193,17 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
                 So, what do you say?
               </h2>
 
-              <h1 className="font-display text-5xl md:text-8xl text-white uppercase leading-none">
-                Be mine.
-              </h1>
+              <div className="relative">
+                <motion.div
+                  aria-hidden
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 md:w-80 md:h-80 rounded-full bg-white/25 blur-3xl"
+                  animate={{ scale: [1, 1.3, 1], opacity: [0.35, 0.65, 0.35] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                />
+                <h1 className="relative font-display text-5xl md:text-8xl text-white uppercase leading-none">
+                  Be mine.
+                </h1>
+              </div>
 
               <div className="flex flex-col md:flex-row items-center gap-6 mt-8 w-full md:w-auto px-6 md:px-0">
                 <motion.button
