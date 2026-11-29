@@ -1,7 +1,7 @@
 
 import React, { useRef, useState, useMemo, useEffect } from 'react';
 import { TERMS_AND_CONDITIONS, UI_SFX } from '../constants';
-import { motion, useScroll, useTransform, MotionValue, AnimatePresence, useInView } from 'framer-motion';
+import { motion, useScroll, useTransform, MotionValue, AnimatePresence, useInView } from 'motion/react';
 import { useAudio } from './AudioProvider';
 
 const RaysBackground = () => (

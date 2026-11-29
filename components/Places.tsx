@@ -1,9 +1,10 @@
 
 import React, { useRef, useEffect, useState } from 'react';
 import { PLACES } from '../constants';
-import { useInView, motion } from 'framer-motion';
+import { useInView, motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import AnimatedText from './AnimatedText';
 
 interface PlacesProps {
   content?: any[];
@@ -159,8 +160,10 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
         <div className="px-5 pt-24 pb-20">
           <div className="mb-10">
             <h2 className="font-display text-3xl uppercase tracking-wider leading-none text-white">
-              Places I Wanna<br />
-              <span className="text-brand-red">Go With You</span>
+              <span className="block"><AnimatedText text="Places I Wanna" stagger={0.05} distance={18} /></span>
+              <span className="text-brand-red block">
+                <AnimatedText text="Go With You" stagger={0.05} distance={18} delay={0.06} />
+              </span>
             </h2>
             <div className="w-14 h-1 bg-brand-red mt-4" />
           </div>
@@ -198,7 +201,7 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
                     </span>
                   )}
                   <h3 className="font-display text-3xl uppercase text-white leading-[0.95] mb-3">
-                    {place.name}
+                    <AnimatedText text={place.name} stagger={0.04} distance={14} />
                   </h3>
                   {place.description && (
                     <p className="font-serif text-base text-white/75 leading-relaxed italic border-l-2 border-brand-red pl-4">

@@ -1,7 +1,8 @@
 
 import React, { useRef } from 'react';
 import { NARRATIVE } from '../constants';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'motion/react';
+import AnimatedText from './AnimatedText';
 
 interface NarrativeProps {
   content?: string[];
@@ -31,11 +32,15 @@ const Narrative: React.FC<NarrativeProps> = ({ content }) => {
             <motion.div 
               key={i} 
               style={{ y, opacity }}
-              className="mb-24 last:mb-0 flex flex-col items-center text-center group"
+              className="mb-16 md:mb-24 last:mb-0 flex flex-col items-center text-center group"
             >
-              <p className="font-display text-3xl md:text-7xl uppercase leading-none tracking-tight text-brand-dark transition-colors duration-500 group-hover:text-brand-red">
-                {text}
-              </p>
+              <AnimatedText
+                text={text}
+                stagger={0.035}
+                distance={20}
+                wordClassName="text-brand-dark transition-colors duration-500 group-hover:text-brand-red"
+                className="font-display text-3xl md:text-7xl uppercase leading-none tracking-tight"
+              />
             </motion.div>
           );
         })}

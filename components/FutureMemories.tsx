@@ -1,8 +1,9 @@
 
 import React, { useRef, useEffect, useState } from 'react';
 import { FUTURE_MEMORIES } from '../constants';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { motion, AnimatePresence, useInView } from 'motion/react';
 import { useAudio } from './AudioProvider';
+import AnimatedText from './AnimatedText';
 
 interface FutureMemoriesProps {
   content?: any[];
@@ -160,8 +161,10 @@ const FutureMemories: React.FC<FutureMemoriesProps> = ({ content, gallery }) => 
           <div>
             <div className="flex flex-col md:flex-row items-start md:items-end gap-6 mb-6">
               <h2 className="font-display text-5xl md:text-9xl uppercase leading-[0.85] md:leading-[0.8]">
-                Future<br />
-                <span className="text-brand-red outline-text">Memories</span>
+                <span className="block"><AnimatedText text="Future" stagger={0.05} distance={26} /></span>
+                <span className="text-brand-red outline-text block">
+                  <AnimatedText text="Memories" stagger={0.05} distance={26} delay={0.08} />
+                </span>
               </h2>
             </div>
             <p className="font-serif italic text-2xl md:text-3xl text-gray-400 max-w-2xl leading-relaxed">

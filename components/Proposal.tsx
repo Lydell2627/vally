@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { motion, AnimatePresence, useInView } from 'motion/react';
 import Marquee from './Marquee';
 import { useAudio } from './AudioProvider';
 import { UI_SFX } from '../constants';

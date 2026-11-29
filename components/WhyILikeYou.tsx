@@ -1,19 +1,23 @@
 
 import React, { useRef, useEffect } from 'react';
 import { WHY_I_LIKE_YOU, WHY_I_LIKE_YOU_CLOSING } from '../constants';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView } from 'motion/react';
+import AnimatedText from './AnimatedText';
 
-const Card: React.FC<{ item: any, index: number }> = ({ item, index }) => {
+const Card: React.FC<{ item: any, index: number, featured?: boolean }> = ({ item, index, featured = false }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 40, rotate: index % 2 === 0 ? -1.5 : 1.5 }}
       whileInView={{ opacity: 1, y: 0, rotate: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ delay: Math.min(index * 0.05, 0.6), duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ type: "spring", stiffness: 90, damping: 16, delay: Math.min(index * 0.045, 0.5) }}
       whileHover={{ scale: 1.015, transition: { duration: 0.3 } }}
-      className="p-6 md:p-8 bg-brand-light border border-brand-dark/5 shadow-lg rounded-sm group hover:border-brand-red/20 transition-colors h-full flex flex-col"
+      whileTap={{ scale: 0.985 }}
+      className={`p-5 md:p-8 bg-brand-light border border-brand-dark/5 shadow-lg rounded-sm group hover:border-brand-red/20 transition-colors h-full flex flex-col ${
+        featured ? 'md:col-span-2 md:max-w-2xl md:mx-auto md:text-center' : ''
+      }`}
     >
-      <div className="flex items-start justify-between mb-4">
+      <div className={`flex items-start justify-between mb-4 ${featured ? 'md:justify-center md:gap-4' : ''}`}>
         <span className="font-display text-3xl md:text-4xl text-brand-dark/20 group-hover:text-brand-red/30 transition-colors">
           {String(index + 1).padStart(2, '0')}
         </span>
@@ -66,14 +70,19 @@ const WhyILikeYou: React.FC<WhyILikeYouProps> = ({ content, closing }) => {
             </motion.span>
           </div>
           <h2 className="font-display text-5xl md:text-8xl uppercase tracking-tight leading-none">
-            Why I Like You
+            <AnimatedText text="Why I Like You" stagger={0.06} distance={24} />
           </h2>
           <div className="w-24 h-1 bg-brand-dark/10 mx-auto mt-6" />
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           {reasonsData.map((item, i) => (
-            <Card key={item.id || i} item={item} index={i} />
+            <Card
+              key={item.id || i}
+              item={item}
+              index={i}
+              featured={reasonsData.length % 2 === 1 && i === reasonsData.length - 1}
+            />
           ))}
         </div>
 

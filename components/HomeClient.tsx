@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'motion/react';
 import Hero from './Hero';
 import Narrative from './Narrative';
 import Milestones from './Milestones';

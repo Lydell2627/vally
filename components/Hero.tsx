@@ -1,7 +1,7 @@
 
 import React, { useRef, useEffect } from 'react';
 import { HERO_TEXT } from '../constants';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion, useScroll, useTransform, useInView } from 'motion/react';
 import FloatingHearts from './FloatingHearts';
 import Starfield from './Starfield';
 import gsap from 'gsap';

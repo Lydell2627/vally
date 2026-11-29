@@ -1,7 +1,7 @@
 
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { MILESTONES, Milestone } from '../constants';
-import { motion, useScroll, useTransform, MotionValue, useInView } from 'framer-motion';
+import { motion, useScroll, useTransform, MotionValue, useInView } from 'motion/react';
 import Lightbox from './Lightbox';
 
 // --- Detect mobile once (SSR-safe) ---
