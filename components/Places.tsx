@@ -164,17 +164,20 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
         <div className="px-5 pt-24 pb-20">
           <div className="mb-10">
             <h2 className="font-display text-3xl uppercase tracking-wider leading-none text-white">
-              <span className="block"><AnimatedText text="Places I Wanna" stagger={0.05} distance={18} /></span>
+              <span className="block"><AnimatedText text="The Whole World" stagger={0.05} distance={18} /></span>
               <span className="text-brand-red block">
-                <AnimatedText text="Go With You" stagger={0.05} distance={18} delay={0.06} />
+                <AnimatedText text="With You" stagger={0.05} distance={18} delay={0.06} />
               </span>
             </h2>
-            <div className="w-14 h-1 bg-brand-red mt-4" />
+            <p className="font-serif italic text-white/70 text-lg leading-relaxed mt-5 max-w-md">
+              Why choose one place when I could do all of it with you? Every city, every detour,
+              every long way home — I&apos;d travel the whole world if I&apos;m doing it with you.
+            </p>
+            <div className="w-14 h-1 bg-brand-red mt-5" />
           </div>
 
           <div className="flex flex-col gap-12">
-            {placesData.map((place, i) => (
-              <motion.article
+            {placesData.map((place, i) => (              <motion.article
                 key={i}
                 className="flex flex-col"
                 initial={{ opacity: 0, y: 48 }}
@@ -217,9 +220,14 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
             ))}
           </div>
 
+          <p className="mt-10 font-serif italic text-white/60 text-base leading-relaxed">
+            This isn&apos;t a shortlist — it&apos;s a promise. Anywhere in the world, as long as
+            it&apos;s with you.
+          </p>
+
           <button
             onClick={handleOpenModal}
-            className="mt-12 w-full flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-brand-red text-white shadow-xl active:scale-[0.98] transition-transform"
+            className="mt-8 w-full flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-brand-red text-white shadow-xl active:scale-[0.98] transition-transform"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M12 5v14M5 12h14" />
@@ -231,11 +239,14 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
         <>
           {/* Fixed Header */}
           <div className="absolute top-6 left-6 md:top-10 md:left-10 z-[60] pointer-events-none">
-            <div className="bg-black/30 backdrop-blur-md border border-white/10 px-6 py-4 rounded-2xl shadow-2xl">
+            <div className="bg-black/30 backdrop-blur-md border border-white/10 px-6 py-4 rounded-2xl shadow-2xl max-w-[290px]">
               <h2 className="font-display text-2xl md:text-3xl uppercase tracking-wider leading-none text-white">
-                Places I Wanna<br />
-                <span className="text-brand-red">Go With You</span>
+                The Whole World<br />
+                <span className="text-brand-red">With You</span>
               </h2>
+              <p className="font-serif italic text-white/70 text-sm mt-3 leading-relaxed">
+                Why choose? I&apos;d travel the whole world if I&apos;m doing it with you.
+              </p>
             </div>
           </div>
 
