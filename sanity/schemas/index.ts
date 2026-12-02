@@ -8,6 +8,7 @@ import { place } from './place';
 import { term } from './term';
 import { audioTrack } from './audioTrack';
 import { letter } from './letter';
+import { lettersIntro } from './lettersIntro';
 import { submission } from './submission';
 import { metrics } from './metrics';
 
@@ -22,6 +23,7 @@ export const schemaTypes = [
     term,
     audioTrack,
     letter,
+    lettersIntro,
     submission,
     metrics,
 ];

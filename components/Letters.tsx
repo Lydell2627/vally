@@ -5,8 +5,15 @@ import { motion, AnimatePresence } from 'motion/react';
 import Paper from './Paper';
 import { LETTERS, Letter } from '../constants';
 
+interface LettersIntro {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+}
+
 interface LettersProps {
   content?: Letter[];
+  intro?: LettersIntro;
 }
 
 const formatDate = (value?: string) => {
@@ -16,9 +23,14 @@ const formatDate = (value?: string) => {
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 };
 
-const Letters: React.FC<LettersProps> = ({ content }) => {
+const Letters: React.FC<LettersProps> = ({ content, intro }) => {
   const [selected, setSelected] = useState<Letter | null>(null);
   const letters = content && content.length > 0 ? content : LETTERS;
+
+  const eyebrow = intro?.eyebrow || 'The words I keep';
+  const heading = intro?.title || 'Letters For You';
+  const subtitle =
+    intro?.subtitle || "Some things are easier to write than say. These are the ones I couldn't keep to myself.";
 
   useEffect(() => {
     if (!selected) return;
@@ -45,14 +57,13 @@ const Letters: React.FC<LettersProps> = ({ content }) => {
           className="text-center mb-14 md:mb-20"
         >
           <span className="block font-serif italic text-brand-red text-2xl md:text-3xl mb-3">
-            The words I keep
+            {eyebrow}
           </span>
           <h2 className="font-display text-5xl md:text-8xl uppercase tracking-tight leading-none">
-            Letters For You
+            {heading}
           </h2>
-          <p className="font-serif italic text-gray-600 text-lg md:text-xl max-w-xl mx-auto mt-6 leading-relaxed">
-            Some things are easier to write than say. These are the ones I couldn&apos;t keep to
-            myself.
+          <p className="font-serif italic text-gray-600 text-lg md:text-xl max-w-xl mx-auto mt-6 leading-relaxed whitespace-pre-line">
+            {subtitle}
           </p>
           <div className="w-24 h-1 bg-brand-dark/10 mx-auto mt-6" />
         </motion.div>

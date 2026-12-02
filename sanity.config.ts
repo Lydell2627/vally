@@ -35,9 +35,18 @@ export default defineConfig({
                   .title('User Submissions')
                   .defaultOrdering([{ field: 'submittedAt', direction: 'desc' }])
               ),
+            S.listItem()
+              .title('💌 Letters Page')
+              .id('lettersIntro')
+              .child(
+                S.document()
+                  .schemaType('lettersIntro')
+                  .documentId('lettersIntro-singleton')
+                  .title('Letters Page')
+              ),
             S.divider(),
             ...S.documentTypeListItems().filter(
-              (item) => !['metrics', 'submission'].includes(item.getId() || '')
+              (item) => !['metrics', 'submission', 'lettersIntro'].includes(item.getId() || '')
             ),
           ]),
     }),

@@ -15,6 +15,7 @@ const QUERY = `{
   "places": *[_type == "place"] | order(order asc),
   "terms": *[_type == "term"] | order(order asc),
   "letters": *[_type == "letter"] | order(order asc),
+  "lettersIntro": *[_type == "lettersIntro"][0],
   "audioTracks": *[_type == "audioTrack"],
   "metrics": *[_type == "metrics"][0] { reactionImages, reactionSounds }
 }`;
@@ -144,6 +145,13 @@ async function getContent() {
         body: l.body,
         signature: l.signature,
       })),
+      lettersIntro: data.lettersIntro
+        ? {
+            eyebrow: data.lettersIntro.eyebrow,
+            title: data.lettersIntro.title,
+            subtitle: data.lettersIntro.subtitle,
+          }
+        : null,
       metrics: {
         reactionImages: data.metrics?.reactionImages?.map((img: any) => imageUrl(img, 800, 72)) || [],
         reactionSounds: data.metrics?.reactionSounds?.map((snd: any) => fileUrlFor(snd)).filter(Boolean) || [],
