@@ -3,17 +3,17 @@
 export const HERO_TEXT = {
   top: "MAKE IT",
   bottom: "OFFICIAL",
-  subtitle: "OUR NEXT CHAPTER ©"
+  subtitle: "OUR NEXT LIL CHAPTER ©"
 };
 
 
 export const NARRATIVE = [
-  "Somewhere between the first date and this moment, something changed.",
-  "I stopped wondering if I liked you and started wondering how to keep you.",
-  "I'm not asking for a chance anymore. I've had those, and you made every one count.",
-  "I'm asking for the ordinary things — the good mornings, the bad days, the plans we make and break.",
-  "I don't need a grand story. I just want the real one, with you in it.",
-  "So this isn't a proposal for a date. It's a proposal for us."
+  "Somewhere between date one and this exact second, something changed in me.",
+  "I stopped asking if I liked you and started figuring out how to keep you around.",
+  "I'm not asking for a chance anymore. You already gave me those, and you made each one count.",
+  "Now I'm asking for the boring stuff. The good mornings. The ugly days. The plans we make and then cancel.",
+  "I don't need some big movie moment. I just want the real thing, with you in it.",
+  "So this isn't me asking for a date. It's me asking for usss."
 ];
 
 export interface Milestone {
@@ -105,7 +105,7 @@ export const LETTERS: Letter[] = [
     body:
       "I'm not great at saying these things out loud, so I'm putting them here instead.\n\n" +
       "I notice everything. The way you go quiet when you're thinking, the way you say my name when you're tired, the way you make an ordinary Tuesday feel like something I want to remember.\n\n" +
-      "I don't know where this goes. I just know that right now the days feel lighter with you in them — and I don't want to be careful about saying that anymore.\n\n" +
+      "I don't know where this goes. I just know the days feel lighter with you in them. And I don't wanna be careful about saying that anymore.\n\n" +
       "So this is me, not being careful.",
     signature: 'Always, me.',
   },
@@ -116,8 +116,8 @@ export const LETTERS: Letter[] = [
     body:
       "On the days you're tired of being strong for everyone, you don't have to be strong for me.\n\n" +
       "You can be quiet. You can be a mess. You can tell me the same thing four times and I'll still listen like it's the first.\n\n" +
-      "I fell for the version of you that laughs too loud and sends ten photos in a row — but I'm staying for the version that needs someone to just sit beside her and not ask questions.\n\n" +
-      "If that's today, I'm already here.",
+      "I fell for the version of you that laughs too loud and sends ten photos in a row. But I'm staying for the version that needs someone to just sit beside her and not ask questions.\n\n" +
+      "If that's today, I'm already hereee.",
     signature: "Yours, if you'll have me.",
   },
 ];
@@ -186,15 +186,15 @@ export const PLACES = [
 export const TERMS_AND_CONDITIONS = [
   {
     title: "Clause 1: The Official Title",
-    content: "From this moment, 'us' has a name. Boyfriend and girlfriend. I plan on using mine a lot."
+    content: "From today, 'us' has a name. Boyfriend and girlfriend. I plan on using mine a looot."
   },
   {
     title: "Clause 2: The Good Days",
-    content: "I get the good days: road trips, playlists, 2 a.m. conversations, and every plan we make at 11 p.m. and actually keep."
+    content: "I get the good days. Road trips, playlists, 2 a.m. talks, and every plan we make at 11 p.m. and actually keep."
   },
   {
     title: "Clause 3: The Bad Days",
-    content: "I also get the bad ones. You don't have to be okay around me. I'm not going anywhere."
+    content: "I also get the rough ones. You don't have to be okay around me. I'm not going anywhere."
   },
   {
     title: "Clause 4: Bad Jokes",
@@ -202,7 +202,7 @@ export const TERMS_AND_CONDITIONS = [
   },
   {
     title: "Clause 5: Hoodie Theft Protocol",
-    content: "If you get cold, my hoodie is legally yours. Indefinitely. I'm told this is how relationships work."
+    content: "If you get cold, my hoodie is legally yours. For good. I'm told this is how relationships work."
   },
   {
     title: "Clause 6: Spider Defense Pact",
@@ -210,19 +210,19 @@ export const TERMS_AND_CONDITIONS = [
   },
   {
     title: "Clause 7: The Fry Tax",
-    content: "I will order my own fries, but I acknowledge that 20% of them will inevitably end up on your plate. This is a non-negotiable tax."
+    content: "I will order my own fries, but I acknowledge that 20% of them will inevitably end up on your plate. This is a non negotiable tax."
   },
   {
     title: "Clause 8: Aux Cord Veto",
     content: "You have full DJ privileges. However, I reserve the right to veto any track that sounds like a lawnmower or a sad whale."
   },
   {
-    title: "Clause 9: The First-To-Know Rule",
-    content: "You're the first person I want to tell about my day, good or bad. That isn't going to change."
+    title: "Clause 9: The First To Know Rule",
+    content: "You're the first person I want to tell about my day, good or bad. That's not changing."
   },
   {
     title: "Clause 10: No Expiry Date",
-    content: "This one isn't a trial run. It gets renewed every morning, for as long as you'll have me."
+    content: "This one isn't a trial run. It gets renewed every morning, for as long as you'll have meeee."
   }
 ];
 

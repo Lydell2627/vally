@@ -137,7 +137,7 @@ const Hero: React.FC<HeroProps> = ({ content }) => {
           style={{ y: yText, opacity }}
         >
           <h3 className="font-serif italic text-3xl md:text-4xl tracking-wide leading-relaxed drop-shadow-sm max-w-[90vw] md:max-w-none mx-auto md:whitespace-nowrap">
-            We've had the dates.<br />Now I want the rest.
+            We've had the dates.<br />Now I want allll of it.
           </h3>
         </motion.div>
 

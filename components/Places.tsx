@@ -170,8 +170,8 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
               </span>
             </h2>
             <p className="font-serif italic text-white/70 text-lg leading-relaxed mt-5 max-w-md">
-              Why choose one place when I could do all of it with you? Every city, every detour,
-              every long way home — I&apos;d travel the whole world if I&apos;m doing it with you.
+              Why pick one place when I could do allll of it with you? Every city. Every detour.
+              Every long way home. I&apos;d travel the whole world if I&apos;m doing it with you.
             </p>
             <div className="w-14 h-1 bg-brand-red mt-5" />
           </div>
@@ -221,7 +221,7 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
           </div>
 
           <p className="mt-10 font-serif italic text-white/60 text-base leading-relaxed">
-            This isn&apos;t a shortlist — it&apos;s a promise. Anywhere in the world, as long as
+            This isn&apos;t a shortlist. It&apos;s a promise. Anywhere in the world, as long as
             it&apos;s with you.
           </p>
 
@@ -245,7 +245,7 @@ const Places: React.FC<PlacesProps> = ({ content }) => {
                 <span className="text-brand-red">With You</span>
               </h2>
               <p className="font-serif italic text-white/70 text-sm mt-3 leading-relaxed">
-                Why choose? I&apos;d travel the whole world if I&apos;m doing it with you.
+                Why pick one? I&apos;d travel the whole world if I&apos;m doing it with you.
               </p>
             </div>
           </div>

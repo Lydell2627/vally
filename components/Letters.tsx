@@ -30,7 +30,7 @@ const Letters: React.FC<LettersProps> = ({ content, intro }) => {
   const eyebrow = intro?.eyebrow || 'The words I keep';
   const heading = intro?.title || 'Letters For You';
   const subtitle =
-    intro?.subtitle || "Some things are easier to write than say. These are the ones I couldn't keep to myself.";
+    intro?.subtitle || "Some things are easier to write than say out loud. These are the ones I couldn't keep in any longer.";
 
   useEffect(() => {
     if (!selected) return;

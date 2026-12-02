@@ -168,13 +168,13 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
 
   const getNoButtonText = () => {
     const texts = [
-      "No",
-      "Wait, really?",
+      "Nooo",
+      "Wait, reallyyy?",
       "Read the fine print!",
-      "I'll bring you coffee",
-      "I'm not going anywhere",
+      "I'll get you coffeeee",
+      "I'm not going anywhereee",
       "Be mine?",
-      "Please?"
+      "Pleaseee?"
     ];
     return texts[Math.min(noCount, texts.length - 1)];
   };
@@ -264,7 +264,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
                   whileTap={{ scale: getYesButtonSize() * 0.95 }}
                   className="bg-white text-brand-red px-12 py-4 font-display text-lg md:text-3xl uppercase tracking-wider hover:bg-brand-gray transition-colors rounded-sm shadow-xl w-full md:w-auto"
                 >
-                  YES, I'M YOURS
+                  YESSS, I'M YOURS
                 </motion.button>
 
                 <motion.button
@@ -289,7 +289,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
                 IT'S OFFICIAL
               </h1>
               <p className="font-serif italic text-xl md:text-4xl text-white opacity-90 max-w-2xl px-4">
-                You just made me the happiest man alive. <br /> It's you and me now.
+                You just made me the happiest guy alive. <br /> It's you and me now, forreeal.
               </p>
               <div className="mt-8">
                 <div className="bg-white p-4 rotate-3 shadow-2xl">
@@ -319,7 +319,7 @@ const Proposal: React.FC<ProposalProps> = ({ reactions }) => {
                     </button>
                   </div>
                   <p className="text-white/50 text-xs mt-3 font-sans">
-                    Pick the day you want our count to start from.
+                    Pick the day you want us to count from.
                   </p>
                 </div>
               ) : (

@@ -21,8 +21,8 @@ const QUERY = `{
 }`;
 
 const OG_FALLBACK = {
-  title: 'Vally — Make It Official',
-  description: "We've had the dates. Now I want the rest.",
+  title: 'Vally: Make It Official',
+  description: "We've had the dates. Now I want allll of it.",
 };
 
 export async function generateMetadata(): Promise<Metadata> {

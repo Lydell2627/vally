@@ -94,8 +94,8 @@ const Footer: React.FC = () => {
               className="font-serif text-lg md:text-2xl text-white/60 max-w-md italic"
             >
               {hasSaidYes
-                ? "She said yes. The best chapter starts now."
-                : "The dates were the intro. This is the part I actually wanted."
+                ? "She said yes. Best chapter starts now."
+                : "The dates were just the intro. This is the part I actually wanted."
               }
             </motion.p>
 
