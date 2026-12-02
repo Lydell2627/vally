@@ -15,6 +15,7 @@ import AudioPlayer from './AudioPlayer';
 import TapHearts from './TapHearts';
 import AmbientBackground from './AmbientBackground';
 import WhyILikeYou from './WhyILikeYou';
+import Letters from './Letters';
 import Footer from './Footer';
 import { AudioProvider } from './AudioProvider';
 
@@ -72,6 +73,8 @@ export default function HomeClient({ cmsData, audioConfig }: HomeClientProps) {
                 </div>
 
                 <WhyILikeYou content={cmsData?.whyILikeYou} closing={cmsData?.whyClosing} />
+
+                <Letters content={cmsData?.letters} />
 
                 {/* Dark Sections Group */}
                 <div className="bg-brand-dark text-white relative z-20">

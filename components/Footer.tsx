@@ -122,6 +122,7 @@ const Footer: React.FC = () => {
               <ul className="space-y-3 md:space-y-4 font-serif text-base md:text-lg text-white/60">
                 <li className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('home')}>Home</li>
                 <li className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('memories')}>Memories</li>
+                <li className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('letters')}>Letters</li>
                 <li className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('future')}>Future</li>
                 <li className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('proposal')}>Proposal</li>
               </ul>

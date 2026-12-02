@@ -7,6 +7,7 @@ import { futureGallery } from './futureGallery';
 import { place } from './place';
 import { term } from './term';
 import { audioTrack } from './audioTrack';
+import { letter } from './letter';
 import { submission } from './submission';
 import { metrics } from './metrics';
 
@@ -20,6 +21,7 @@ export const schemaTypes = [
     place,
     term,
     audioTrack,
+    letter,
     submission,
     metrics,
 ];

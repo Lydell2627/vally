@@ -89,6 +89,39 @@ export const WHY_I_LIKE_YOU = [
 
 export const WHY_I_LIKE_YOU_CLOSING = "Love, I'm sorry if I keep ranting on. I just don't want to repeat myself or keep saying the same things — I want my reasons to be genuine, not something copied from AI. It's only the beginning. The more I get to know you and spend time with you, the more reasons you give me to love you. I've got so much more to discover about you. Love you lots, my cutie ❤️";
 
+export interface Letter {
+  id: number | string;
+  title: string;
+  date?: string;
+  body: string;
+  signature?: string;
+}
+
+export const LETTERS: Letter[] = [
+  {
+    id: 'sample-1',
+    title: "For the days I don't say it enough",
+    date: '2026-11-20',
+    body:
+      "I'm not great at saying these things out loud, so I'm putting them here instead.\n\n" +
+      "I notice everything. The way you go quiet when you're thinking, the way you say my name when you're tired, the way you make an ordinary Tuesday feel like something I want to remember.\n\n" +
+      "I don't know where this goes. I just know that right now the days feel lighter with you in them — and I don't want to be careful about saying that anymore.\n\n" +
+      "So this is me, not being careful.",
+    signature: 'Always, me.',
+  },
+  {
+    id: 'sample-2',
+    title: "For the days you don't feel like yourself",
+    date: '2026-11-27',
+    body:
+      "On the days you're tired of being strong for everyone, you don't have to be strong for me.\n\n" +
+      "You can be quiet. You can be a mess. You can tell me the same thing four times and I'll still listen like it's the first.\n\n" +
+      "I fell for the version of you that laughs too loud and sends ten photos in a row — but I'm staying for the version that needs someone to just sit beside her and not ask questions.\n\n" +
+      "If that's today, I'm already here.",
+    signature: "Yours, if you'll have me.",
+  },
+];
+
 export const FUTURE_MEMORIES = [
   {
     id: 1,

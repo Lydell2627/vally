@@ -14,6 +14,7 @@ const QUERY = `{
   "futureGallery": *[_type == "futureGallery"] | order(order asc),
   "places": *[_type == "place"] | order(order asc),
   "terms": *[_type == "term"] | order(order asc),
+  "letters": *[_type == "letter"] | order(order asc),
   "audioTracks": *[_type == "audioTrack"],
   "metrics": *[_type == "metrics"][0] { reactionImages, reactionSounds }
 }`;
@@ -135,6 +136,13 @@ async function getContent() {
       terms: data.terms?.map((t: any) => ({
         ...t,
         content: t.content || t.description,
+      })),
+      letters: (data.letters || []).map((l: any) => ({
+        id: l._id,
+        title: l.title,
+        date: l.date,
+        body: l.body,
+        signature: l.signature,
       })),
       metrics: {
         reactionImages: data.metrics?.reactionImages?.map((img: any) => imageUrl(img, 800, 72)) || [],
